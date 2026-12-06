@@ -1,10 +1,18 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "vaidehi-beauty-care",
+  "name": "vbc",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "html_handling": "auto-trailing-slash"
-  }
+    "html_handling": "auto-trailing-slash",
+    // The worker runs first so it can send the bare domain to www before any page is served.
+    "run_worker_first": true
+  },
+  "routes": [
+    { "pattern": "vaidehibeautycare.com", "custom_domain": true },
+    { "pattern": "www.vaidehibeautycare.com", "custom_domain": true }
+  ]
 }

@@ -4,19 +4,19 @@ import ClosingBand from './ClosingBand.astro';
 import { studios } from '../data/site';
 ---
 
-<section id="visit" class="section silk visit">
+<section id="visit" class="section bg-silk visit">
   <div class="wrap">
-    <h2 class="bd h2">Visit a <em>studio</em></h2>
-    <p class="note">Both studios are open every day, 9 AM to 7 PM.</p>
-    <div class="grid2 cards" data-reveal="stagger">
-      {studios.map((s) => (
-        <div class="card">
-          <h3 class="bd"><Icon name="pin" size={28} class="pin" />{s.name}</h3>
-          <address>{s.address}</address>
-          {s.laser && <p class="laser">Laser treatments are offered here.</p>}
+    <h2 class="serif title-lg">Visit a <em>studio</em></h2>
+    <p class="hours-note">Both studios are open every day, 9 AM to 7 PM.</p>
+    <div class="two-column studio-cards" data-reveal="stagger">
+      {studios.map((studio) => (
+        <div class="studio-card">
+          <h3 class="serif"><Icon name="pin" size={28} class="pin-icon" />{studio.name}</h3>
+          <address>{studio.address}</address>
+          {studio.laser && <p class="laser-note">Laser treatments are offered here.</p>}
           <div class="row">
-            <a class="btn btn-w" href={s.mapsUrl} rel="noopener" target="_blank">Get directions</a>
-            <a class="btn btn-w" href={`tel:${s.phone}`}>Call {s.phoneDisplay}</a>
+            <a class="btn btn-outline-light" href={studio.mapsUrl} rel="noopener" target="_blank">Get directions</a>
+            <a class="btn btn-outline-light" href={`tel:${studio.phone}`}>Call {studio.phoneDisplay}</a>
           </div>
         </div>
       ))}
@@ -27,16 +27,16 @@ import { studios } from '../data/site';
 
 <style>
   .visit { color: var(--paper); }
-  .note { color: var(--mist); margin-top: 14px; }
-  .cards { margin-top: 44px; gap: 20px; }
-  .card {
+  .hours-note { color: var(--mist); margin-top: 14px; }
+  .studio-cards { margin-top: 44px; gap: 20px; }
+  .studio-card {
     border: 1px solid rgba(184, 132, 43, .4);
     background: linear-gradient(160deg, rgba(251, 246, 248, .06), rgba(251, 246, 248, 0) 60%);
     padding: clamp(24px, 3vw, 36px); display: flex; flex-direction: column; gap: 14px;
   }
-  .card h3 { font-size: 30px; display: flex; align-items: center; gap: 12px; }
-  .card :global(.pin) { color: #e0ac52; }
+  .studio-card h3 { font-size: 30px; display: flex; align-items: center; gap: 12px; }
+  .studio-card :global(.pin-icon) { color: #e0ac52; }
   address { font-style: normal; color: var(--mist); }
-  .laser { color: var(--blush); font-size: 15px; }
-  .card .row { gap: 12px; margin-top: 8px; }
+  .laser-note { color: var(--blush); font-size: 15px; }
+  .studio-card .row { gap: 12px; margin-top: 8px; }
 </style>

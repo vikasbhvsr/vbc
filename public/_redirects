@@ -1,5 +1,11 @@
-# Old Next.js URLs. /about, /services and /contact are real pages again.
+# Old Next.js URLs
 /gallery    /bridal/#gallery  301
 /gallery/   /bridal/#gallery  301
 /offers     /services/        301
 /offers/    /services/        301
+
+# Pages without the trailing slash (Cloudflare would otherwise use a temporary 307)
+/about      /about/           301
+/services   /services/        301
+/bridal     /bridal/          301
+/contact    /contact/         301

@@ -5,49 +5,49 @@ import { bridalWa, site, studios } from '../data/site';
 ---
 
 <Page
-  title={`Contact our Naranpura and New Ranip studios | ${site.name}`}
-  description="Addresses, phone numbers and directions for Vaidehi Beauty Care in Naranpura and New Ranip, Ahmedabad. Call a studio to book, or message Deepa on WhatsApp for bridal."
+  title={`Contact our Ahmedabad studios | ${site.name}`}
+  description="Addresses, phone numbers and directions for our Naranpura and New Ranip studios in Ahmedabad. Open every day, 9 AM to 7 PM. Call a studio to book."
 >
-  <section class="mesh intro">
+  <section class="bg-mesh contact-intro">
     <div class="wrap">
-      <h1 class="bd h1">Visit or <em>message us</em></h1>
-      <p class="lead-p">Two studios in Ahmedabad. Call the one nearest you, or message us and we will find you a time.</p>
-      <div class="ways" data-reveal="stagger">
-        {studios.map((s) => (
-          <a href={`tel:${s.phone}`} class="chip way">
-            <Icon name="phone" size={34} /><span class="bd">Call {s.name}</span><span class="d">{s.phoneDisplay}</span>
+      <h1 class="serif title-xl">Visit or <em>message us</em></h1>
+      <p class="page-intro">Two studios in Ahmedabad. Call the one nearest you, or message us and we will find you a time.</p>
+      <div class="contact-options" data-reveal="stagger">
+        {studios.map((studio) => (
+          <a href={`tel:${studio.phone}`} class="chip contact-option">
+            <Icon name="phone" size={34} /><span class="serif">Call {studio.name}</span><span class="contact-detail">{studio.phoneDisplay}</span>
           </a>
         ))}
-        <a href={bridalWa()} class="chip way">
-          <Icon name="whatsapp" size={34} /><span class="bd">Bridal? Message Deepa</span><span class="d">WhatsApp {site.phoneDisplay}</span>
+        <a href={bridalWa()} class="chip contact-option">
+          <Icon name="whatsapp" size={34} /><span class="serif">Bridal? Message Deepa</span><span class="contact-detail">WhatsApp {site.phoneDisplay}</span>
         </a>
       </div>
     </div>
   </section>
 
-  <section class="studios">
-    <div class="wrap grid2 sg" data-reveal="stagger">
-      {studios.map((s) => (
-        <div class="panel st" id={s.id}>
+  <section class="studio-section">
+    <div class="wrap two-column studio-grid" data-reveal="stagger">
+      {studios.map((studio) => (
+        <div class="panel studio-card" id={studio.id}>
           <iframe
-            class="map"
-            src={s.mapEmbed}
-            title={`Map of the ${s.name} studio`}
+            class="studio-map"
+            src={studio.mapEmbed}
+            title={`Map of the ${studio.name} studio`}
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"
             allowfullscreen
           ></iframe>
-          <h2 class="bd">{s.name}</h2>
-          <p class="ln addr"><Icon name="pin" class="li" /><span>{s.address}</span></p>
-          <p class="ln"><Icon name="clock" class="li" /><span>{site.hours}</span></p>
-          {s.laser && <p class="laser">Laser treatments are offered here.</p>}
-          <a class="rt" href={s.mapsUrl} rel="noopener" target="_blank">
+          <h2 class="serif">{studio.name}</h2>
+          <p class="info-line address-line"><Icon name="pin" class="info-icon" /><span>{studio.address}</span></p>
+          <p class="info-line"><Icon name="clock" class="info-icon" /><span>{site.hours}</span></p>
+          {studio.laser && <p class="laser-note">Laser treatments are offered here.</p>}
+          <a class="reviews-link" href={studio.mapsUrl} rel="noopener" target="_blank">
             <Icon name="heart" size={20} />
-            <span>Read {s.reviews} Google reviews</span>
+            <span>Read {studio.reviews} Google reviews</span>
           </a>
           <div class="row">
-            <a class="btn btn-p" href={s.mapsUrl} rel="noopener" target="_blank">Get directions</a>
-            <a class="btn btn-l" href={`tel:${s.phone}`}>Call {s.phoneDisplay}</a>
+            <a class="btn btn-primary" href={studio.mapsUrl} rel="noopener" target="_blank">Get directions</a>
+            <a class="btn btn-outline" href={`tel:${studio.phone}`}>Call {studio.phoneDisplay}</a>
           </div>
         </div>
       ))}
@@ -58,24 +58,24 @@ import { bridalWa, site, studios } from '../data/site';
 
 
 <style>
-  .intro { padding: clamp(64px, 8vw, 104px) 0 48px; }
-  .ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 14px; margin-top: 36px; }
-  .way { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 28px; background: var(--paper); }
-  .way .bd { font-size: 26px; color: var(--ink-strong); }
-  .way .d { color: var(--muted); font-size: 15px; }
+  .contact-intro { padding: clamp(64px, 8vw, 104px) 0 48px; }
+  .contact-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 14px; margin-top: 36px; }
+  .contact-option { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 28px; background: var(--paper); }
+  .contact-option .serif { font-size: 26px; color: var(--ink-strong); }
+  .contact-option .contact-detail { color: var(--muted); font-size: 15px; }
 
-  .studios { padding: 48px 0 clamp(72px, 9vw, 112px); }
-  .sg { gap: 24px; }
-  .st { padding: clamp(26px, 3.4vw, 40px); display: flex; flex-direction: column; gap: 16px; box-shadow: 0 30px 60px -40px rgba(140, 15, 73, .3); scroll-margin-top: 90px; }
-  .map { width: 100%; aspect-ratio: 16 / 9; border: 0; background: #ebdce3; display: block; }
-  .st h2 { font-size: 36px; }
-  .ln { display: flex; gap: 10px; color: var(--body-2); }
-  .ln :global(.li) { color: #e0ac52; flex: none; margin-top: 4px; }
-  .addr { color: var(--body-2); }
-  .laser { color: var(--berry); font-weight: 500; }
+  .studio-section { padding: 48px 0 clamp(72px, 9vw, 112px); }
+  .studio-grid { gap: 24px; }
+  .studio-card { padding: clamp(26px, 3.4vw, 40px); display: flex; flex-direction: column; gap: 16px; box-shadow: 0 30px 60px -40px rgba(140, 15, 73, .3); scroll-margin-top: 90px; }
+  .studio-map { width: 100%; aspect-ratio: 16 / 9; border: 0; background: #ebdce3; display: block; }
+  .studio-card h2 { font-size: 36px; }
+  .info-line { display: flex; gap: 10px; color: var(--body-2); }
+  .info-line :global(.info-icon) { color: #e0ac52; flex: none; margin-top: 4px; }
+  .address-line { color: var(--body-2); }
+  .laser-note { color: var(--berry); font-weight: 500; }
   /* The 4.8 is the combined rating, so per-studio cards show their review count only. */
-  .rt { display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; color: var(--berry); font-weight: 500; text-underline-offset: 4px; }
-  .rt :global(svg) { color: var(--rose); }
-  .st .row { gap: 12px; margin-top: 4px; }
+  .reviews-link { display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; color: var(--berry); font-weight: 500; text-underline-offset: 4px; }
+  .reviews-link :global(svg) { color: var(--rose); }
+  .studio-card .row { gap: 12px; margin-top: 4px; }
 
 </style>

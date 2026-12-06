@@ -7,22 +7,22 @@ interface Props {
   size?: number;
   class?: string;
 }
-const { name, size = 18, class: cls } = Astro.props;
+const { name, size = 18, class: className } = Astro.props;
 const filled = name in icons ? icons[name as IconName] : null;
 ---
 
 {filled ? (
-  <svg class={cls} viewBox="0 0 256 256" width={size} height={size} fill="currentColor" aria-hidden="true"><path d={filled} /></svg>
+  <svg class={className} viewBox="0 0 256 256" width={size} height={size} fill="currentColor" aria-hidden="true"><path d={filled} /></svg>
 ) : name === 'ig' ? (
-  <svg class={cls} viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r=".6" /></svg>
+  <svg class={className} viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r=".6" /></svg>
 ) : name === 'facebook' ? (
-  <svg class={cls} viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z" /></svg>
+  <svg class={className} viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z" /></svg>
 ) : name === 'youtube' ? (
-  <svg class={cls} viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" /><path d="M10 9.5v5l4.5-2.5z" /></svg>
+  <svg class={className} viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" /><path d="M10 9.5v5l4.5-2.5z" /></svg>
 ) : name === 'chevron' ? (
-  <svg class:list={['chev', cls]} viewBox="0 0 18 18" width={size} height={size} aria-hidden="true"><path d="M3 6l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
+  <svg class:list={['chevron', className]} viewBox="0 0 18 18" width={size} height={size} aria-hidden="true"><path d="M3 6l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
 ) : name === 'play' ? (
-  <svg class={cls} viewBox="0 0 12 12" width={size} height={size} aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor" /></svg>
+  <svg class={className} viewBox="0 0 12 12" width={size} height={size} aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor" /></svg>
 ) : (
-  <svg class={cls} viewBox="0 0 12 12" width={size} height={size} aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor" /></svg>
+  <svg class={className} viewBox="0 0 12 12" width={size} height={size} aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor" /></svg>
 )}

@@ -6,9 +6,9 @@ export default defineConfig({
   site: 'https://www.vaidehibeautycare.com',
   // Fully static: Cloudflare serves dist/ as Workers static assets (see wrangler.jsonc).
   output: 'static',
-  trailingSlash: 'ignore',
+  trailingSlash: 'always',
   build: { format: 'directory', inlineStylesheets: 'auto' },
-  integrations: [sitemap()],
+  integrations: [sitemap({ lastmod: new Date() })],
   image: {
     // Photos are optimized at build time with sharp; nothing is resized at request time.
     responsiveStyles: false,

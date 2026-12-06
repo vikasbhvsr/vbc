@@ -23,40 +23,40 @@ const socials = [
 ] as const;
 ---
 
-<header class="hdr">
-  <div class="wrap hdr-in">
-    <a class="brand" href="/" aria-label={`${site.name}, home`}>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo-link" href="/" aria-label={`${site.name}, home`}>
       <Image src={logo} alt="" width={150} height={56} loading="eager" />
     </a>
     <nav class="nav" aria-label="Main">
-      {nav.map((n) => <a href={n.href} aria-current={current(n.href) ? 'page' : undefined}>{n.label}</a>)}
+      {nav.map((link) => <a href={link.href} aria-current={current(link.href) ? 'page' : undefined}>{link.label}</a>)}
     </nav>
-    <div class="hcall" data-area="header_chooser"><CallChooser /></div>
+    <div class="header-call" data-area="header_chooser"><CallChooser /></div>
 
-    <details class="mm" data-mm>
-      <summary aria-label="Menu" aria-controls="mm-sheet"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></summary>
-      <div class="sheet silk" id="mm-sheet" data-area="mobile_menu">
-        <nav aria-label="Mobile" class="mm-nav">
-          {mobile.map((n) => (
-            <a href={n.href} aria-current={current(n.href) ? 'page' : undefined} data-mm-item>{n.label}<small>{n.sub}</small></a>
+    <details class="mobile-menu" data-mobile-menu>
+      <summary aria-label="Menu" aria-controls="mobile-menu-sheet"><span class="menu-bars" aria-hidden="true"><i></i><i></i><i></i></span></summary>
+      <div class="menu-sheet bg-silk" id="mobile-menu-sheet" data-area="mobile_menu">
+        <nav aria-label="Mobile" class="menu-links">
+          {mobile.map((link) => (
+            <a href={link.href} aria-current={current(link.href) ? 'page' : undefined} data-menu-item>{link.label}<small>{link.sub}</small></a>
           ))}
         </nav>
-        <div class="calls">
-          <p data-mm-item>Book a visit</p>
-          {studios.map((s) => (
-            <a href={`tel:${s.phone}`} data-mm-item>
-              <span class="ci"><Icon name="phone" size={20} /></span>
-              <span><span class="bd">Call {s.name}</span><span class="cn">{s.phoneDisplay}</span></span>
+        <div class="menu-calls">
+          <p data-menu-item>Book a visit</p>
+          {studios.map((studio) => (
+            <a href={`tel:${studio.phone}`} data-menu-item>
+              <span class="call-icon"><Icon name="phone" size={20} /></span>
+              <span><span class="serif">Call {studio.name}</span><span class="call-number">{studio.phoneDisplay}</span></span>
             </a>
           ))}
-          <a href={bridalWa()} class="bridal" data-mm-item>
-            <span class="ci"><Icon name="whatsapp" size={20} /></span>
-            <span><span class="bd">Bridal? Message Deepa</span><span class="cn">WhatsApp {site.phoneDisplay}</span></span>
+          <a href={bridalWa()} class="bridal-call" data-menu-item>
+            <span class="call-icon"><Icon name="whatsapp" size={20} /></span>
+            <span><span class="serif">Bridal? Message Deepa</span><span class="call-number">WhatsApp {site.phoneDisplay}</span></span>
           </a>
         </div>
-        <div class="soc" data-mm-item>
-          {socials.map((s) => (
-            <a href={s.href} aria-label={s.label} rel="noopener" target="_blank"><Icon name={s.icon} size={18} /></a>
+        <div class="menu-social" data-menu-item>
+          {socials.map((social) => (
+            <a href={social.href} aria-label={social.label} rel="noopener" target="_blank"><Icon name={social.icon} size={18} /></a>
           ))}
         </div>
       </div>
@@ -68,48 +68,52 @@ const socials = [
   import { animate, stagger } from 'motion';
   import { disclosure, ease } from '../scripts/motion';
 
-  const mm = document.querySelector<HTMLDetailsElement>('[data-mm]');
-  if (mm) {
-    const summary = mm.querySelector('summary')!;
-    const sheet = mm.querySelector<HTMLElement>('.sheet')!;
-    // The sheet grows out of the menu button as a circle.
-    const origin = () => {
-      const r = summary.getBoundingClientRect();
-      return `${r.left + r.width / 2}px ${r.top + r.height / 2}px`;
+  const mobileMenu = document.querySelector<HTMLDetailsElement>('[data-mobile-menu]');
+  if (mobileMenu) {
+    const menuButton = mobileMenu.querySelector('summary')!;
+    const menuSheet = mobileMenu.querySelector<HTMLElement>('.menu-sheet')!;
+    const menuButtonCenter = () => {
+      const bounds = menuButton.getBoundingClientRect();
+      return `${bounds.left + bounds.width / 2}px ${bounds.top + bounds.height / 2}px`;
     };
-    const ctl = disclosure(mm, {
+
+    const menu = disclosure(mobileMenu, {
       onOpen: () => {
-        sheet.style.paddingTop = `${summary.getBoundingClientRect().bottom + 28}px`;
+        menuSheet.style.paddingTop = `${menuButton.getBoundingClientRect().bottom + 28}px`;
         document.documentElement.classList.add('menu-open');
       },
       onClose: () => document.documentElement.classList.remove('menu-open'),
       opening: () =>
         Promise.all([
-          animate(sheet, { clipPath: [`circle(0px at ${origin()})`, `circle(150% at ${origin()})`] }, { duration: 0.5, ease }),
           animate(
-            [...sheet.querySelectorAll('[data-mm-item]')],
+            menuSheet,
+            { clipPath: [`circle(0px at ${menuButtonCenter()})`, `circle(150% at ${menuButtonCenter()})`] },
+            { duration: 0.5, ease },
+          ),
+          animate(
+            [...menuSheet.querySelectorAll('[data-menu-item]')],
             { opacity: [0, 1], y: [18, 0] },
             { duration: 0.5, ease, delay: stagger(0.05, { startDelay: 0.08 }) },
           ),
         ]),
-      closing: () => animate(sheet, { clipPath: `circle(0px at ${origin()})` }, { duration: 0.35, ease: [0.7, 0, 0.84, 0] }),
+      closing: () =>
+        animate(menuSheet, { clipPath: `circle(0px at ${menuButtonCenter()})` }, { duration: 0.35, ease: [0.7, 0, 0.84, 0] }),
     });
-    document.addEventListener('keydown', (e) => e.key === 'Escape' && ctl.close(true));
-    // Links close the sheet (matters for same-page links like /#reviews).
-    sheet.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => ctl.close()));
-    // Leaving mobile width with the sheet open.
-    matchMedia('(min-width: 861px)').addEventListener('change', (e) => e.matches && ctl.close());
+
+    document.addEventListener('keydown', (event) => event.key === 'Escape' && menu.close(true));
+    menuSheet.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => menu.close()));
+    matchMedia('(min-width: 861px)').addEventListener('change', (desktop) => desktop.matches && menu.close());
   }
 </script>
 
 <style>
-  .hdr {
+  .site-header {
     position: sticky; top: 0; z-index: 5; background: rgba(251, 246, 248, .97);
     border-bottom: 1px solid rgba(27, 11, 19, .12);
   }
-  .hdr-in { display: flex; align-items: center; gap: 30px; min-height: 80px; }
-  .brand { margin-right: auto; padding: 8px 0; }
-  .brand img { height: 56px; width: auto; }
+  .header-inner { display: flex; align-items: center; gap: 30px; min-height: 80px; }
+  .logo-link { margin-right: auto; padding: 8px 0; }
+  .logo-link img { height: 56px; width: auto; }
   .nav { display: flex; gap: 28px; }
   .nav a {
     text-decoration: none; font-weight: 450; padding: 12px 2px;
@@ -118,58 +122,57 @@ const socials = [
   .nav a:hover, .nav a[aria-current] { background-size: 100% 1px; }
   .nav a[aria-current] { color: var(--berry); }
 
-  /* Mobile menu: a full-screen silk sheet */
-  .mm { display: none; }
-  .mm > summary {
+  .mobile-menu { display: none; }
+  .mobile-menu > summary {
     list-style: none; cursor: pointer; position: relative; z-index: 42; width: 48px; height: 48px;
     display: grid; place-items: center; border: 1px solid rgba(27, 11, 19, .18); background: var(--paper);
     transition: background .3s, border-color .3s;
   }
-  .mm > summary::-webkit-details-marker { display: none; }
-  .bars { position: relative; width: 20px; height: 12px; }
-  .bars i {
+  .mobile-menu > summary::-webkit-details-marker { display: none; }
+  .menu-bars { position: relative; width: 20px; height: 12px; }
+  .menu-bars i {
     position: absolute; left: 0; right: 0; height: 1.5px; background: var(--ink-strong);
     transition: transform .35s cubic-bezier(.2, .8, .2, 1), opacity .2s, top .35s, background .3s;
   }
-  .bars i:nth-child(1) { top: 0; }
-  .bars i:nth-child(2) { top: 5px; }
-  .bars i:nth-child(3) { top: 10px; }
-  .mm[open]:not([data-closing]) > summary { background: transparent; border-color: rgba(251, 246, 248, .35); }
-  .mm[open]:not([data-closing]) .bars i { background: var(--paper); }
-  .mm[open]:not([data-closing]) .bars i:nth-child(1) { top: 5px; transform: rotate(45deg); }
-  .mm[open]:not([data-closing]) .bars i:nth-child(2) { opacity: 0; }
-  .mm[open]:not([data-closing]) .bars i:nth-child(3) { top: 5px; transform: rotate(-45deg); }
+  .menu-bars i:nth-child(1) { top: 0; }
+  .menu-bars i:nth-child(2) { top: 5px; }
+  .menu-bars i:nth-child(3) { top: 10px; }
+  .mobile-menu[open]:not([data-closing]) > summary { background: transparent; border-color: rgba(251, 246, 248, .35); }
+  .mobile-menu[open]:not([data-closing]) .menu-bars i { background: var(--paper); }
+  .mobile-menu[open]:not([data-closing]) .menu-bars i:nth-child(1) { top: 5px; transform: rotate(45deg); }
+  .mobile-menu[open]:not([data-closing]) .menu-bars i:nth-child(2) { opacity: 0; }
+  .mobile-menu[open]:not([data-closing]) .menu-bars i:nth-child(3) { top: 5px; transform: rotate(-45deg); }
 
-  .sheet {
+  .menu-sheet {
     position: fixed; inset: 0; z-index: 41; overflow: auto; overscroll-behavior: contain; color: var(--paper);
     padding: 132px 28px 40px; display: flex; flex-direction: column; gap: 28px;
   }
-  .mm-nav a {
+  .menu-links a {
     display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 12px 0;
     border-bottom: 1px solid rgba(251, 246, 248, .14); text-decoration: none;
     font-family: var(--font-display); font-size: clamp(30px, 9vw, 38px); line-height: 1.1;
   }
-  .mm-nav a[aria-current] { color: var(--blush); }
-  .mm-nav small { font: 400 14px var(--font-body); color: var(--mist); }
-  .calls p { font-size: 14px; color: var(--mist); }
-  .calls a {
+  .menu-links a[aria-current] { color: var(--blush); }
+  .menu-links small { font: 400 14px var(--font-body); color: var(--mist); }
+  .menu-calls p { font-size: 14px; color: var(--mist); }
+  .menu-calls a {
     display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid rgba(251, 246, 248, .2);
     text-decoration: none; margin-top: 10px;
   }
-  .calls a.bridal { background: rgba(217, 26, 110, .25); border-color: rgba(242, 100, 155, .5); }
-  .ci { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(251, 246, 248, .1); }
-  .calls .bd { font-size: 20px; display: block; }
-  .cn { display: block; font-size: 14px; color: var(--mist); }
-  .soc { display: flex; gap: 10px; margin-top: auto; }
-  .soc a { width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid rgba(251, 246, 248, .2); }
+  .menu-calls a.bridal-call { background: rgba(217, 26, 110, .25); border-color: rgba(242, 100, 155, .5); }
+  .call-icon { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(251, 246, 248, .1); }
+  .menu-calls .serif { font-size: 20px; display: block; }
+  .call-number { display: block; font-size: 14px; color: var(--mist); }
+  .menu-social { display: flex; gap: 10px; margin-top: auto; }
+  .menu-social a { width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid rgba(251, 246, 248, .2); }
 
   @media (max-width: 860px) {
-    .nav, .hcall { display: none; }
-    .mm { display: block; }
-    .hdr-in { gap: 12px; }
+    .nav, .header-call { display: none; }
+    .mobile-menu { display: block; }
+    .header-inner { gap: 12px; }
   }
   @media (max-width: 420px) {
-    .hdr-in { min-height: 68px; }
-    .brand img { height: 44px; }
+    .header-inner { min-height: 68px; }
+    .logo-link img { height: 44px; }
   }
 </style>

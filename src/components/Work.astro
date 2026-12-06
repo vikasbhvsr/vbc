@@ -4,43 +4,43 @@ import Icon from './Icon.astro';
 import { gallery, site } from '../data/site';
 ---
 
-<section id="work" class="section mesh">
+<section id="work" class="section bg-mesh">
   <div class="wrap">
     <div class="section-head" data-reveal>
-      <h2 class="bd h2 t">Brides we have <em>dressed</em></h2>
-      <p class="lede">Makeup, hair and draping by Deepa and her team. Every look starts with a trial.</p>
+      <h2 class="serif title-lg heading">Brides we have <em>dressed</em></h2>
+      <p class="section-intro">Makeup, hair and draping by Deepa and her team. Every look starts with a trial.</p>
     </div>
-    <div class="grid" data-reveal="stagger">
-      {gallery.map((g) => (
-        <figure class="gal" style={`--span:${g.span};aspect-ratio:${g.ratio}`}>
+    <div class="work-grid" data-reveal="stagger">
+      {gallery.map((photo) => (
+        <figure class="photo-tile" style={`--span:${photo.span};aspect-ratio:${photo.ratio}`}>
           <Picture formats={['avif', 'webp']}
-            class="ph"
-            src={g.src}
-            alt={g.alt}
+            class="cover-image"
+            src={photo.src}
+            alt={photo.alt}
             widths={[480, 720, 1080, 1440]}
-            sizes={`(min-width: 900px) ${Math.round((g.span / 12) * 100)}vw, 100vw`}
-            style={g.pos ? `object-position:${g.pos}` : undefined}
+            sizes={`(min-width: 900px) ${Math.round((photo.span / 12) * 100)}vw, 100vw`}
+            style={photo.objectPosition ? `object-position:${photo.objectPosition}` : undefined}
           />
-          <figcaption>{g.caption}</figcaption>
+          <figcaption>{photo.caption}</figcaption>
         </figure>
       ))}
     </div>
-    <div class="row more">
-      <a class="btn btn-l" href={site.social.instagram} rel="noopener" target="_blank" ><Icon name="instagram" size={20} />More on Instagram</a>
-      <a class="btn btn-l" href={site.social.youtube} rel="noopener" target="_blank">Watch on YouTube</a>
+    <div class="row more-links">
+      <a class="btn btn-outline" href={site.social.instagram} rel="noopener" target="_blank" ><Icon name="instagram" size={20} />More on Instagram</a>
+      <a class="btn btn-outline" href={site.social.youtube} rel="noopener" target="_blank">Watch on YouTube</a>
     </div>
   </div>
 </section>
 
 <style>
-  .t { max-width: 11em; }
+  .heading { max-width: 11em; }
   .section-head { margin-bottom: 40px; }
-  .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 18px); }
-  .grid figure { grid-column: span var(--span); }
-  .more { margin-top: 28px; }
+  .work-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 18px); }
+  .work-grid figure { grid-column: span var(--span); }
+  .more-links { margin-top: 28px; }
   @media (max-width: 899px) {
-    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .grid figure { grid-column: span 1; aspect-ratio: 4 / 5 !important; }
-    .grid figure:first-child { grid-column: span 2; aspect-ratio: 3 / 2 !important; }
+    .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .work-grid figure { grid-column: span 1; aspect-ratio: 4 / 5 !important; }
+    .work-grid figure:first-child { grid-column: span 2; aspect-ratio: 3 / 2 !important; }
   }
 </style>

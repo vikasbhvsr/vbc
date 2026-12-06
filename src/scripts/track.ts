@@ -1,34 +1,41 @@
 /**
- * Pushes a dataLayer event for every phone and WhatsApp click, for GTM:
- *   event: 'phone_click' | 'whatsapp_click'
- *   phone_number: digits clicked, e.g. '+919726011321'
- *   studio: 'Naranpura' | 'New Ranip' | 'Deepa (bridal)'
- *   link_location: where on the page, e.g. 'header_chooser', 'mobile_menu', 'closing_band', 'services'
+ * Sends a GTM dataLayer event for every phone and WhatsApp click:
+ * phone_click | whatsapp_click, with phone_number, studio, link_location and link_text.
  */
-const studios: Record<string, string> = {
+const studioByPhoneNumber: Record<string, string> = {
   '919726011321': 'Naranpura',
   '919081011321': 'New Ranip',
   '919825411321': 'Deepa (bridal)',
 };
 
-type DL = { push: (o: Record<string, unknown>) => void };
+declare global {
+  interface Window {
+    dataLayer: Record<string, unknown>[];
+  }
+}
+
+const phoneNumberOf = (link: HTMLAnchorElement, isPhoneLink: boolean) =>
+  (isPhoneLink ? link.href.slice('tel:'.length) : new URL(link.href).pathname).replace(/\D/g, '');
+
+const locationOf = (link: HTMLAnchorElement) =>
+  link.closest<HTMLElement>('[data-area]')?.dataset.area ?? link.closest('section[id]')?.id ?? 'page';
 
 document.addEventListener(
   'click',
-  (e) => {
-    const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="tel:"], a[href*="wa.me/"]');
-    if (!a) return;
-    const isTel = a.href.startsWith('tel:');
-    const digits = (isTel ? a.href.slice(4) : new URL(a.href).pathname.slice(1)).replace(/\D/g, '');
-    const area = a.closest<HTMLElement>('[data-area]')?.dataset.area ?? a.closest('section[id]')?.id ?? 'page';
-    const w = window as unknown as { dataLayer?: DL };
-    (w.dataLayer ??= [] as unknown as DL).push({
-      event: isTel ? 'phone_click' : 'whatsapp_click',
-      phone_number: `+${digits}`,
-      studio: studios[digits] ?? 'unknown',
-      link_location: area,
-      link_text: a.innerText?.replace(/\s+/g, ' ').trim().slice(0, 100),
+  (event) => {
+    const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="tel:"], a[href*="wa.me/"]');
+    if (!link) return;
+    const isPhoneLink = link.href.startsWith('tel:');
+    const phoneNumber = phoneNumberOf(link, isPhoneLink);
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: isPhoneLink ? 'phone_click' : 'whatsapp_click',
+      phone_number: `+${phoneNumber}`,
+      studio: studioByPhoneNumber[phoneNumber] ?? 'unknown',
+      link_location: locationOf(link),
+      link_text: link.innerText.replace(/\s+/g, ' ').trim().slice(0, 100),
     });
   },
   { capture: true },
 );
+export {};

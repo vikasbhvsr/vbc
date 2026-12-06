@@ -6,103 +6,105 @@ import { bridalWa, heroSlides, site } from '../data/site';
 
 <section class="hero" aria-label="Introduction" data-area="hero">
   <div class="hero-grid">
-    <div class="copy-side">
-      <div class="wrap copy">
-        <h1 class="bd">
-          <span class="rise"><span>Look better.</span></span>
-          <span class="rise"><span class="soft">Feel better.</span></span>
+    <div class="copy-panel">
+      <div class="wrap copy-column">
+        <h1 class="serif">
+          <span class="rise-line"><span>Look better.</span></span>
+          <span class="rise-line"><span class="headline-accent">Feel better.</span></span>
         </h1>
-        <p class="intro">
+        <p class="hero-intro">
           Bridal makeup and hair by Deepa Bhavsar, plus everyday hair, skin and spa care for every age. Two studios in
           Ahmedabad, serving women since {site.founded}.
         </p>
         <div class="row">
-          <a class="btn btn-p" href="#visit"><Icon name="phone" />Call to book</a>
-          <a class="btn btn-w" href={bridalWa()}><Icon name="whatsapp" />Plan your wedding with Deepa</a>
+          <a class="btn btn-primary" href="#visit"><Icon name="phone" />Call to book</a>
+          <a class="btn btn-outline-light" href={bridalWa()}><Icon name="whatsapp" />Plan your wedding with Deepa</a>
         </div>
-        <a class="rating" href="#reviews">
-          <span class="bd rose num">{site.rating.value}</span>
-          <span class="rt">
-            <span class="foil" aria-hidden="true">★★★★★</span><br />
+        <a class="rating-link" href="#reviews">
+          <span class="serif text-rose-foil rating-score">{site.rating.value}</span>
+          <span class="rating-text">
+            <span class="text-gold-foil" aria-hidden="true">★★★★★</span><br />
             {site.rating.total} Google reviews across both studios
           </span>
         </a>
       </div>
     </div>
 
-    <div class="show" data-slideshow aria-roledescription="carousel" aria-label="Our bridal work">
-      {heroSlides.map((s, i) => (
-        <div class:list={['slide', { on: i === 0 }]} aria-hidden={i === 0 ? 'false' : 'true'} data-caption={s.caption}>
+    <div class="slideshow" data-slideshow aria-roledescription="carousel" aria-label="Our bridal work">
+      {heroSlides.map((slide, slideIndex) => (
+        <div class:list={['slide', { 'is-active': slideIndex === 0 }]} aria-hidden={slideIndex === 0 ? 'false' : 'true'} data-caption={slide.caption}>
           <Picture formats={['avif', 'webp']}
-            class="ph"
-            src={s.src}
-            alt={s.alt}
+            class="cover-image"
+            src={slide.src}
+            alt={slide.alt}
             widths={[640, 960, 1280, 1800]}
             sizes="(min-width: 1040px) 50vw, 100vw"
-            loading={i === 0 ? 'eager' : 'lazy'}
-            fetchpriority={i === 0 ? 'high' : 'auto'}
-            style={`object-position:${s.pos}`}
+            loading={slideIndex === 0 ? 'eager' : 'lazy'}
+            fetchpriority={slideIndex === 0 ? 'high' : 'auto'}
+            style={`object-position:${slide.objectPosition}`}
           />
         </div>
       ))}
-      <div class="ctrl">
+      <div class="slide-controls">
         {heroSlides.map((_, i) => (
-          <button type="button" class:list={['dot', { on: i === 0 }]} aria-label={`Show photo ${i + 1}`} aria-pressed={i === 0 ? 'true' : 'false'} data-go={i}><i /></button>
+          <button type="button" class:list={['slide-dot', { 'is-active': i === 0 }]} aria-label={`Show photo ${i + 1}`} aria-pressed={i === 0 ? 'true' : 'false'} data-go={i}><i /></button>
         ))}
-        <button type="button" class="pp" aria-label="Pause slideshow" data-toggle>
-          <span class="i-pause"><Icon name="pause" size={12} /></span>
-          <span class="i-play"><Icon name="play" size={12} /></span>
+        <button type="button" class="pause-button" aria-label="Pause slideshow" data-toggle>
+          <span class="pause-icon"><Icon name="pause" size={12} /></span>
+          <span class="play-icon"><Icon name="play" size={12} /></span>
         </button>
-        <span class="cap" aria-live="polite">{heroSlides[0].caption}</span>
+        <span class="slide-caption" aria-live="polite">{heroSlides[0].caption}</span>
       </div>
     </div>
   </div>
 </section>
 
 <script>
-  const DURATION = 6000;
-  for (const root of document.querySelectorAll<HTMLElement>('[data-slideshow]')) {
-    const slides = [...root.querySelectorAll<HTMLElement>('.slide')];
-    const dots = [...root.querySelectorAll<HTMLButtonElement>('.dot')];
-    const toggle = root.querySelector<HTMLButtonElement>('[data-toggle]')!;
-    const cap = root.querySelector<HTMLElement>('.cap')!;
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let cur = 0;
-    let paused = reduced;
-    let timer: number | undefined;
+  const SLIDE_DURATION_MS = 6000;
 
-    const show = (i: number) => {
-      cur = (i + slides.length) % slides.length;
-      slides.forEach((s, j) => {
-        s.classList.toggle('on', j === cur);
-        s.setAttribute('aria-hidden', String(j !== cur));
-      });
-      dots.forEach((d, j) => {
-        // Restart the progress-line animation on the active dot.
-        d.classList.remove('on');
-        if (j === cur) void d.offsetWidth;
-        d.classList.toggle('on', j === cur);
-        d.setAttribute('aria-pressed', String(j === cur));
-      });
-      cap.textContent = slides[cur].dataset.caption ?? '';
-      schedule();
-    };
-    const schedule = () => {
-      clearTimeout(timer);
-      if (!paused) timer = window.setTimeout(() => show(cur + 1), DURATION);
-    };
-    const setPaused = (p: boolean) => {
-      paused = p;
-      root.classList.toggle('paused', p);
-      toggle.setAttribute('aria-label', p ? 'Play slideshow' : 'Pause slideshow');
-      schedule();
+  for (const slideshow of document.querySelectorAll<HTMLElement>('[data-slideshow]')) {
+    const slides = [...slideshow.querySelectorAll<HTMLElement>('.slide')];
+    const slideDots = [...slideshow.querySelectorAll<HTMLButtonElement>('.slide-dot')];
+    const pauseButton = slideshow.querySelector<HTMLButtonElement>('[data-toggle]')!;
+    const caption = slideshow.querySelector<HTMLElement>('.slide-caption')!;
+    let currentIndex = 0;
+    let isPaused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let advanceTimer: number | undefined;
+
+    const scheduleNextSlide = () => {
+      clearTimeout(advanceTimer);
+      if (!isPaused) advanceTimer = window.setTimeout(() => showSlide(currentIndex + 1), SLIDE_DURATION_MS);
     };
 
-    dots.forEach((d) => d.addEventListener('click', () => show(Number(d.dataset.go))));
-    toggle.addEventListener('click', () => setPaused(!paused));
-    // Don't advance while the tab is hidden.
-    document.addEventListener('visibilitychange', () => (document.hidden ? clearTimeout(timer) : schedule()));
-    setPaused(paused);
+    const showSlide = (index: number) => {
+      currentIndex = (index + slides.length) % slides.length;
+      slides.forEach((slide, slideIndex) => {
+        const isCurrent = slideIndex === currentIndex;
+        slide.classList.toggle('is-active', isCurrent);
+        slide.setAttribute('aria-hidden', String(!isCurrent));
+      });
+      slideDots.forEach((dot, dotIndex) => {
+        const isCurrent = dotIndex === currentIndex;
+        dot.classList.remove('is-active');
+        if (isCurrent) void dot.offsetWidth; // restarts the progress-line animation
+        dot.classList.toggle('is-active', isCurrent);
+        dot.setAttribute('aria-pressed', String(isCurrent));
+      });
+      caption.textContent = slides[currentIndex].dataset.caption ?? '';
+      scheduleNextSlide();
+    };
+
+    const setPaused = (paused: boolean) => {
+      isPaused = paused;
+      slideshow.classList.toggle('is-paused', paused);
+      pauseButton.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
+      scheduleNextSlide();
+    };
+
+    slideDots.forEach((dot) => dot.addEventListener('click', () => showSlide(Number(dot.dataset.go))));
+    pauseButton.addEventListener('click', () => setPaused(!isPaused));
+    document.addEventListener('visibilitychange', () => (document.hidden ? clearTimeout(advanceTimer) : scheduleNextSlide()));
+    setPaused(isPaused);
   }
 </script>
 
@@ -112,54 +114,54 @@ import { bridalWa, heroSlides, site } from '../data/site';
     display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr));
     min-height: min(86vh, 800px);
   }
-  .copy-side {
+  .copy-panel {
     background:
       repeating-linear-gradient(90deg, rgba(251, 246, 248, .045) 0 1px, transparent 1px 64px),
       radial-gradient(90% 70% at 0% 100%, rgba(217, 26, 110, .32), transparent 65%),
       radial-gradient(60% 50% at 90% 0%, rgba(184, 132, 43, .16), transparent 70%),
       var(--night);
   }
-  .copy {
+  .copy-column {
     display: flex; flex-direction: column; justify-content: center; gap: 26px;
     padding-top: 72px; padding-bottom: 64px; max-width: 640px; margin: 0 0 0 auto; height: 100%;
   }
   h1 { font-size: clamp(48px, 6.4vw, 92px); }
-  .soft { font-style: italic; color: var(--blush); }
-  .rise { display: block; overflow: hidden; padding-bottom: .14em; margin-bottom: -.14em; }
-  .rise > span { display: block; animation: up 1s cubic-bezier(.2, .7, .2, 1) both; }
-  .rise + .rise > span { animation-delay: .15s; }
-  @keyframes up { from { transform: translateY(105%); } to { transform: none; } }
-  .intro { font-size: 19px; color: rgba(251, 246, 248, .85); max-width: 28em; }
-  .rating {
+  .headline-accent { font-style: italic; color: var(--blush); }
+  .rise-line { display: block; overflow: hidden; padding-bottom: .14em; margin-bottom: -.14em; }
+  .rise-line > span { display: block; animation: rise-in 1s cubic-bezier(.2, .7, .2, 1) both; }
+  .rise-line + .rise-line > span { animation-delay: .15s; }
+  @keyframes rise-in { from { transform: translateY(105%); } to { transform: none; } }
+  .hero-intro { font-size: 19px; color: rgba(251, 246, 248, .85); max-width: 28em; }
+  .rating-link {
     display: flex; align-items: center; gap: 14px; text-decoration: none; margin-top: 10px; padding-top: 22px;
     border-top: 1px solid rgba(251, 246, 248, .2);
   }
-  .num { font-size: 48px; }
-  .rt { font-size: 15px; line-height: 1.45; color: rgba(251, 246, 248, .85); }
-  .rt .foil { letter-spacing: 2px; }
+  .rating-score { font-size: 48px; }
+  .rating-text { font-size: 15px; line-height: 1.45; color: rgba(251, 246, 248, .85); }
+  .rating-text .text-gold-foil { letter-spacing: 2px; }
 
-  .show { position: relative; min-height: 460px; overflow: hidden; }
+  .slideshow { position: relative; min-height: 460px; overflow: hidden; }
   .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s ease; }
-  .slide.on { opacity: 1; }
-  .slide.on :global(img) { animation: kb 7s ease-out forwards; }
-  @keyframes kb { from { transform: scale(1.08); } to { transform: scale(1); } }
+  .slide.is-active { opacity: 1; }
+  .slide.is-active :global(img) { animation: ken-burns-zoom 7s ease-out forwards; }
+  @keyframes ken-burns-zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
 
-  .ctrl {
+  .slide-controls {
     position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 28px 18px;
     background: linear-gradient(transparent, rgba(20, 6, 14, .75));
     display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
   }
-  .dot { width: 46px; height: 44px; border: 0; background: none; cursor: pointer; display: flex; align-items: center; padding: 0; }
-  .dot i { display: block; width: 100%; height: 2px; background: rgba(251, 246, 248, .3); position: relative; overflow: hidden; }
-  .dot.on i::after { content: ""; position: absolute; inset: 0; background: var(--pink); animation: fill 6s linear forwards; }
-  .paused .dot.on i::after { animation-play-state: paused; }
+  .slide-dot { width: 46px; height: 44px; border: 0; background: none; cursor: pointer; display: flex; align-items: center; padding: 0; }
+  .slide-dot i { display: block; width: 100%; height: 2px; background: rgba(251, 246, 248, .3); position: relative; overflow: hidden; }
+  .slide-dot.is-active i::after { content: ""; position: absolute; inset: 0; background: var(--pink); animation: fill 6s linear forwards; }
+  .is-paused .slide-dot.is-active i::after { animation-play-state: paused; }
   @keyframes fill { from { transform: translateX(-100%); } to { transform: none; } }
-  .pp {
+  .pause-button {
     margin-left: 10px; width: 44px; height: 44px; border: 1px solid rgba(251, 246, 248, .35); background: none;
     color: var(--paper); cursor: pointer; display: grid; place-items: center;
   }
-  .pp > span { grid-area: 1 / 1; display: grid; }
-  .i-play, .paused .i-pause { display: none !important; }
-  .paused .i-play { display: grid !important; }
-  .cap { margin-left: auto; font-size: 14px; color: rgba(251, 246, 248, .8); }
+  .pause-button > span { grid-area: 1 / 1; display: grid; }
+  .play-icon, .is-paused .pause-icon { display: none !important; }
+  .is-paused .play-icon { display: grid !important; }
+  .slide-caption { margin-left: auto; font-size: 14px; color: rgba(251, 246, 248, .8); }
 </style>

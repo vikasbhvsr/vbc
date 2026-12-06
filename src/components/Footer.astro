@@ -4,19 +4,19 @@ import logoLight from '../assets/brand/logo-light.svg';
 import { site } from '../data/site';
 ---
 
-<footer class="ftr">
-  <div class="wrap in">
+<footer class="site-footer">
+  <div class="wrap footer-inner">
     <Image src={logoLight} alt={site.name} width={129} height={48} />
     <span>Beauty care, bridal studio and academy. Ahmedabad, since {site.founded}.</span>
-    <span class="c">© <span data-year>{new Date().getFullYear()}</span> {site.name}</span>
+    <span class="copyright">© <span data-year>{new Date().getFullYear()}</span> {site.name}</span>
     <script is:inline>document.querySelectorAll('[data-year]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script>
   </div>
 </footer>
 
 <style>
-  .ftr { background: var(--night); color: var(--mist); border-top: 1px solid rgba(251, 246, 248, .12); }
-  .in { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; padding-top: 28px; padding-bottom: 28px; font-size: 14px; }
-  .in :global(img) { height: 48px; width: auto; }
-  .c { margin-left: auto; }
-  @media (max-width: 640px) { .c { margin-left: 0; } .in { padding-bottom: 96px; } }
+  .site-footer { background: var(--night); color: var(--mist); border-top: 1px solid rgba(251, 246, 248, .12); }
+  .footer-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; padding-top: 28px; padding-bottom: 28px; font-size: 14px; }
+  .footer-inner :global(img) { height: 48px; width: auto; }
+  .copyright { margin-left: auto; }
+  @media (max-width: 640px) { .copyright { margin-left: 0; } .footer-inner { padding-bottom: 96px; } }
 </style>

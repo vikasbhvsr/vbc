@@ -1,35 +1,31 @@
 ---
-/**
- * "Call to book" chooser. Everyday bookings go to the studio phones;
- * bridal enquiries go to Deepa on WhatsApp.
- */
 import Icon from './Icon.astro';
 import { bridalWa, site, studios } from '../data/site';
 
 interface Props {
-  /** `header`: pink button opening downwards. `fab`: round floating button opening upwards. */
-  variant?: 'header' | 'fab';
+  /** `header`: pink button opening downwards. `floating`: round floating button opening upwards. */
+  variant?: 'header' | 'floating';
 }
 const { variant = 'header' } = Astro.props;
 ---
 
-<details class:list={['cp', variant, { up: variant === 'fab' }]} data-cp data-area={variant === 'fab' ? 'floating_button' : undefined}>
-  {variant === 'fab' ? (
-    <summary class="wa" aria-label="Call to book"><Icon name="phone" size={26} /></summary>
+<details class:list={['call-chooser', variant, { 'opens-up': variant === 'floating' }]} data-call-chooser data-area={variant === 'floating' ? 'floating_button' : undefined}>
+  {variant === 'floating' ? (
+    <summary class="floating-button" aria-label="Call to book"><Icon name="phone" size={26} /></summary>
   ) : (
-    <summary class="btn btn-p cta"><Icon name="phone" /><span class="lbl">Call to book</span></summary>
+    <summary class="btn btn-primary chooser-button"><Icon name="phone" /><span class="button-label">Call to book</span></summary>
   )}
   <div class="menu">
-    {studios.map((s) => (
-      <a href={`tel:${s.phone}`}>
-        <span class="mi"><Icon name="phone" size={22} /></span>
-        <span><span class="bd">Call {s.name}</span><small>{s.phoneDisplay}</small></span>
+    {studios.map((studio) => (
+      <a href={`tel:${studio.phone}`}>
+        <span class="menu-icon"><Icon name="phone" size={22} /></span>
+        <span><span class="serif">Call {studio.name}</span><small>{studio.phoneDisplay}</small></span>
       </a>
     ))}
     <hr />
     <a href={bridalWa()}>
-      <span class="mi"><Icon name="whatsapp" size={22} /></span>
-      <span><span class="bd">Bridal? Message Deepa</span><small>WhatsApp {site.phoneDisplay}</small></span>
+      <span class="menu-icon"><Icon name="whatsapp" size={22} /></span>
+      <span><span class="serif">Bridal? Message Deepa</span><small>WhatsApp {site.phoneDisplay}</small></span>
     </a>
   </div>
 </details>
@@ -38,45 +34,47 @@ const { variant = 'header' } = Astro.props;
   import { animate } from 'motion';
   import { disclosure, ease } from '../scripts/motion';
 
-  const choosers = [...document.querySelectorAll<HTMLDetailsElement>('[data-cp]')].map((d) => {
-    const menu = d.querySelector<HTMLElement>('.menu')!;
-    const up = d.classList.contains('up');
-    return disclosure(d, {
-      opening: () => animate(menu, { opacity: [0, 1], y: [up ? 10 : -8, 0], scale: [0.98, 1] }, { duration: 0.28, ease }),
-      closing: () => animate(menu, { opacity: 0, y: up ? 6 : -4 }, { duration: 0.16 }),
+  const callChoosers = [...document.querySelectorAll<HTMLDetailsElement>('[data-call-chooser]')].map((chooser) => {
+    const options = chooser.querySelector<HTMLElement>('.menu')!;
+    const opensUp = chooser.classList.contains('opens-up');
+    return disclosure(chooser, {
+      opening: () => animate(options, { opacity: [0, 1], y: [opensUp ? 10 : -8, 0], scale: [0.98, 1] }, { duration: 0.28, ease }),
+      closing: () => animate(options, { opacity: 0, y: opensUp ? 6 : -4 }, { duration: 0.16 }),
     });
   });
-  // Close on outside click, Escape, or picking an option.
-  document.addEventListener('click', (e) => {
-    const t = e.target as Element;
-    choosers.forEach((c) => {
-      if (!c.el.contains(t) || t.closest('.menu a')) c.close();
+
+  document.addEventListener('click', (event) => {
+    const clicked = event.target as Element;
+    callChoosers.forEach((chooser) => {
+      const clickedOutside = !chooser.element.contains(clicked);
+      const pickedOption = clicked.closest('.menu a');
+      if (clickedOutside || pickedOption) chooser.close();
     });
   });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') choosers.forEach((c) => c.el.open && c.close(true));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') callChoosers.forEach((chooser) => chooser.element.open && chooser.close(true));
   });
 </script>
 
 <style>
-  .cta { min-height: 46px; }
+  .chooser-button { min-height: 46px; }
   .menu { transform-origin: top right; }
-  .up .menu { transform-origin: bottom right; }
-  .fab { position: fixed; right: 22px; bottom: 22px; z-index: 9; }
-  :global(.menu-open) .fab { display: none; }
-  .wa {
+  .opens-up .menu { transform-origin: bottom right; }
+  .floating { position: fixed; right: 22px; bottom: 22px; z-index: 9; }
+  :global(.menu-open) .floating { display: none; }
+  .floating-button {
     position: relative; width: 58px; height: 58px; border-radius: 50%;
     background: radial-gradient(circle at 30% 25%, #5a1a3c, var(--ink-strong) 70%); color: #fff;
     display: grid; place-items: center; box-shadow: 0 10px 30px -10px rgba(20, 6, 14, .6); transition: transform .25s;
   }
-  .wa:hover { transform: translateY(-3px); }
-  .wa::before {
+  .floating-button:hover { transform: translateY(-3px); }
+  .floating-button::before {
     content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 1px solid rgba(217, 26, 110, .5);
-    animation: pl 2.4s ease-out infinite;
+    animation: pulse-ring 2.4s ease-out infinite;
   }
-  @keyframes pl { from { transform: scale(.9); opacity: 1; } to { transform: scale(1.25); opacity: 0; } }
+  @keyframes pulse-ring { from { transform: scale(.9); opacity: 1; } to { transform: scale(1.25); opacity: 0; } }
   @media (max-width: 480px) {
-    .cta { padding: 0 14px; }
-    .lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .chooser-button { padding: 0 14px; }
+    .button-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   }
 </style>

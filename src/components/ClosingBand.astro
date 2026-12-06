@@ -1,5 +1,4 @@
 ---
-/** The closing "Tell us what you need" band shared by every page. */
 import Icon from './Icon.astro';
 import { bridalWa, studios } from '../data/site';
 
@@ -11,28 +10,28 @@ const { inline = false } = Astro.props;
 const Tag = inline ? 'div' : 'section';
 ---
 
-<Tag class:list={['band', { 'silk standalone': !inline }]} data-area="closing_band">
-  <div class:list={['in', { wrap: !inline }]} data-reveal>
+<Tag class:list={['closing-band', { 'bg-silk closing-band-section': !inline }]} data-area="closing_band">
+  <div class:list={['closing-band-inner', { wrap: !inline }]} data-reveal>
     <div>
-      <p class="bd big">Tell us what you need. We will find you a time.</p>
-      <p class="sub">Planning a wedding? <a href={bridalWa()}>Message Deepa on WhatsApp</a>.</p>
+      <p class="serif closing-headline">Tell us what you need. We will find you a time.</p>
+      <p class="closing-note">Planning a wedding? <a href={bridalWa()}>Message Deepa on WhatsApp</a>.</p>
     </div>
     <div class="row">
-      {studios.map((s, i) => (
-        <a class:list={['btn', i === 0 ? 'btn-p' : 'btn-w']} href={`tel:${s.phone}`}><Icon name="phone" />Call {s.name}</a>
+      {studios.map((studio, studioIndex) => (
+        <a class:list={['btn', studioIndex === 0 ? 'btn-primary' : 'btn-outline-light']} href={`tel:${studio.phone}`}><Icon name="phone" />Call {studio.name}</a>
       ))}
     </div>
   </div>
 </Tag>
 
 <style>
-  .band { color: var(--paper); }
-  .standalone { padding: clamp(64px, 8vw, 96px) 0; }
-  div.band { margin-top: 56px; padding-top: 44px; border-top: 1px solid rgba(251, 246, 248, .22); }
-  .in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
-  .big { font-size: clamp(28px, 3.4vw, 44px); max-width: 16em; }
-  .sub { color: var(--mist); margin-top: 10px; }
-  .sub a { color: var(--blush); }
+  .closing-band { color: var(--paper); }
+  .closing-band-section { padding: clamp(64px, 8vw, 96px) 0; }
+  div.closing-band { margin-top: 56px; padding-top: 44px; border-top: 1px solid rgba(251, 246, 248, .22); }
+  .closing-band-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+  .closing-headline { font-size: clamp(28px, 3.4vw, 44px); max-width: 16em; }
+  .closing-note { color: var(--mist); margin-top: 10px; }
+  .closing-note a { color: var(--blush); }
   .row { gap: 12px; }
-  .btn-p { background-color: var(--rose-2); }
+  .btn-primary { background-color: var(--rose-2); }
 </style>

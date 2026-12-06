@@ -12,103 +12,103 @@ const notes = [
 ];
 // Until a portrait of Deepa is supplied, show her bridal work with an honest caption.
 const portrait = pending.portrait
-  ? { src: pending.portrait, alt: 'Deepa Bhavsar', pos: '50% 30%', caption: null }
+  ? { src: pending.portrait, alt: 'Deepa Bhavsar', objectPosition: '50% 30%', caption: null }
   : { ...aboutPhoto, caption: 'Bridal work by Deepa' };
 ---
 
 <Page
-  title={`About Deepa Bhavsar and the Vaidehi Academy | ${site.name}`}
-  description="Deepa Bhavsar founded Vaidehi Beauty Care in Ahmedabad in 1991. Certified by L’Oréal, Georgiy Kot and Vidal Sassoon, she now runs two studios and an academy for new beauty professionals."
+  title={`About Deepa Bhavsar and the academy | ${site.name}`}
+  description="Deepa Bhavsar founded Vaidehi Beauty Care in Ahmedabad in 1991. Certified by L’Oréal, Georgiy Kot and Vidal Sassoon, she also trains new beauticians."
 >
-  <section class="mesh hero">
-    <span class="bd year" aria-hidden="true">{site.founded}</span>
-    <div class="wrap grid2 in">
-      <div class="txt">
-        <h1 class="bd h1">Deepa <em>Bhavsar</em></h1>
-        <p class="lead">Hairstylist, bridal specialist and the founder of {site.name}, with {site.years} years in the industry.</p>
-        <p class="sub">
+  <section class="bg-mesh about-hero">
+    <span class="serif year-watermark" aria-hidden="true">{site.founded}</span>
+    <div class="wrap two-column hero-inner">
+      <div class="hero-text">
+        <h1 class="serif title-xl">Deepa <em>Bhavsar</em></h1>
+        <p class="hero-lead">Hairstylist, bridal specialist and the founder of {site.name}, with {site.years} years in the industry.</p>
+        <p class="muted-text">
           Deepa taught herself the craft, then trained and certified with L’Oréal, Georgiy Kot and Vidal Sassoon. Her approach is
           organic and built around the person in the chair: listen first, explain every step, then begin.
         </p>
-        {pending.deepaQuote && <p class="bd quote">{pending.deepaQuote}</p>}
+        {pending.deepaQuote && <p class="serif deepa-quote">{pending.deepaQuote}</p>}
       </div>
-      <figure class="gal photo">
+      <figure class="photo-tile portrait">
         <Picture
           formats={['avif', 'webp']}
-          class="ph"
+          class="cover-image"
           src={portrait.src}
           alt={portrait.alt}
           widths={[400, 600, 960]}
           sizes="(min-width: 1000px) 480px, 100vw"
           loading="eager"
-          style={`object-position:${portrait.pos}`}
+          style={`object-position:${portrait.objectPosition}`}
         />
         {portrait.caption && <figcaption>{portrait.caption}</figcaption>}
       </figure>
     </div>
   </section>
 
-  <section class="sec">
-    <div class="wrap grid2 top">
+  <section class="section-compact">
+    <div class="wrap two-column align-top">
       <div>
-        <h2 class="bd h2s">Trained to the <em>highest standard</em></h2>
-        <p class="sub2">
+        <h2 class="serif title-md">Trained to the <em>highest standard</em></h2>
+        <p class="history-text">
           Vaidehi has looked after women in Ahmedabad since {site.founded}. What began as one studio is now two, in Naranpura and New
           Ranip, and an academy where Deepa shares what {site.years} years have taught her.
         </p>
       </div>
-      <ul class="certs" data-reveal="stagger">
-        {certs.map((c) => (
+      <ul class="certifications" data-reveal="stagger">
+        {certs.map((certification) => (
           <li>
             <Icon name="seal" size={36} />
-            <div><p class="bd">{c}</p><p class="c">Certified</p></div>
+            <div><p class="serif">{certification}</p><p class="certified-label">Certified</p></div>
           </li>
         ))}
       </ul>
     </div>
   </section>
 
-  <section class="sec pink-wash">
+  <section class="section-compact bg-blush">
     <div class="wrap">
-      <h2 class="bd h2s">What clients <em>notice</em></h2>
-      <div class="notes" data-reveal="stagger">
-        {notes.map((n) => (
+      <h2 class="serif title-md">What clients <em>notice</em></h2>
+      <div class="client-notes" data-reveal="stagger">
+        {notes.map((note) => (
           <blockquote>
-            <span class="foil" aria-hidden="true">★★★★★</span>
-            <p class="bd">“{n.text}”</p>
-            <footer>{n.who}</footer>
+            <span class="text-gold-foil" aria-hidden="true">★★★★★</span>
+            <p class="serif">“{note.text}”</p>
+            <footer>{note.who}</footer>
           </blockquote>
         ))}
       </div>
-      <a class="btn btn-l more" href="/#reviews">Read more reviews</a>
+      <a class="btn btn-outline more-reviews" href="/#reviews">Read more reviews</a>
     </div>
   </section>
 
-  <section id="academy" class="mesh sec academy">
+  <section id="academy" class="bg-mesh section-compact academy">
     <div class="wrap">
-      <div class="panel grid2 ap" data-reveal>
-        <div class="at">
-          <span class="ic"><Icon name="cap" size={32} /></span>
-          <h2 class="bd h2s">The Vaidehi <em>Academy</em></h2>
-          <p class="sub">
+      <div class="panel two-column academy-panel" data-reveal>
+        <div class="academy-text">
+          <span class="icon-circle"><Icon name="cap" size={32} /></span>
+          <h2 class="serif title-md">The Vaidehi <em>Academy</em></h2>
+          <p class="muted-text">
             After {site.years} years in the chair, Deepa wants the craft to outlive it. The academy is where she passes on what she has learned: the
             techniques, and the habits behind them, like listening first and explaining every step. Students learn hair, makeup and skin
             care in a working studio, alongside real clients.
           </p>
-          <p class="batch">There is no batch running right now. New batches are announced here and on Instagram, so ask us to let you know when the next one opens.</p>
+          <p class="batch-note">There is no batch running right now. New batches are announced here and on Instagram, so ask us to let you know when the next one opens.</p>
           <div class="row">
-            <a class="btn btn-p" href={waLink('Hi Deepa, Please let me know when the next academy batch opens.')}><Icon name="whatsapp" />Tell me about the next batch</a>
+            <a class="btn btn-primary" href={waLink('Hi Deepa, Please let me know when the next academy batch opens.')}><Icon name="whatsapp" />Tell me about the next batch</a>
           </div>
         </div>
-        <div class="aph">
+        <div class="academy-photo">
           <Picture
             formats={['avif', 'webp']}
-            class="ph"
+            class="cover-image"
             src={academyPhoto.src}
             alt={academyPhoto.alt}
             widths={[480, 720, 1080]}
             sizes="(min-width: 1000px) 520px, 100vw"
-            style={`object-position:${academyPhoto.pos}`}
+            style={`object-position:${academyPhoto.objectPosition}`}
           />
         </div>
       </div>
@@ -117,39 +117,39 @@ const portrait = pending.portrait
 </Page>
 
 <style>
-  .hero { padding: clamp(64px, 8vw, 104px) 0; overflow: hidden; }
-  .year {
+  .about-hero { padding: clamp(64px, 8vw, 104px) 0; overflow: hidden; }
+  .year-watermark {
     position: absolute; right: -.05em; bottom: -.22em; font-size: clamp(200px, 26vw, 380px); font-style: italic;
     color: rgba(184, 132, 43, .09); line-height: 1; pointer-events: none;
   }
-  .in { align-items: center; position: relative; }
-  .txt { display: flex; flex-direction: column; gap: 22px; }
-  .lead { font-size: 20px; max-width: 28em; }
-  .sub { color: var(--muted); max-width: 32em; }
-  .quote { font-style: italic; font-size: 22px; color: var(--berry); }
-  .photo { aspect-ratio: 4 / 5; max-width: 480px; width: 100%; justify-self: end; outline: 1px solid var(--gold); outline-offset: 14px; }
-  .photo figcaption { transform: none; }
-  @media (max-width: 1000px) { .photo { justify-self: start; } }
-  @media (max-width: 600px) { .photo { width: calc(100% - 28px); margin: 14px; } }
+  .hero-inner { align-items: center; position: relative; }
+  .hero-text { display: flex; flex-direction: column; gap: 22px; }
+  .hero-lead { font-size: 20px; max-width: 28em; }
+  .muted-text { color: var(--muted); max-width: 32em; }
+  .deepa-quote { font-style: italic; font-size: 22px; color: var(--berry); }
+  .portrait { aspect-ratio: 4 / 5; max-width: 480px; width: 100%; justify-self: end; outline: 1px solid var(--gold); outline-offset: 14px; }
+  .portrait figcaption { transform: none; }
+  @media (max-width: 1000px) { .portrait { justify-self: start; } }
+  @media (max-width: 600px) { .portrait { width: calc(100% - 28px); margin: 14px; } }
 
-  .top { align-items: start; }
-  .sub2 { color: var(--muted); max-width: 30em; margin-top: 16px; }
-  .certs li { padding: 26px 0; border-top: 1px solid rgba(27, 11, 19, .18); display: flex; gap: 18px; align-items: center; color: var(--gold); }
-  .certs .bd { font-size: 28px; color: var(--ink); }
-  .certs .c { color: var(--muted); font-size: 15px; margin-top: 4px; }
+  .align-top { align-items: start; }
+  .history-text { color: var(--muted); max-width: 30em; margin-top: 16px; }
+  .certifications li { padding: 26px 0; border-top: 1px solid rgba(27, 11, 19, .18); display: flex; gap: 18px; align-items: center; color: var(--gold); }
+  .certifications .serif { font-size: 28px; color: var(--ink); }
+  .certifications .certified-label { color: var(--muted); font-size: 15px; margin-top: 4px; }
 
-  .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); column-gap: 32px; margin-top: 36px; }
+  .client-notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); column-gap: 32px; margin-top: 36px; }
   blockquote { padding: 28px 24px 28px 0; border-top: 1px solid rgba(27, 11, 19, .18); display: flex; flex-direction: column; gap: 14px; }
-  blockquote .foil { letter-spacing: 2px; font-size: 13px; align-self: flex-start; }
+  blockquote .text-gold-foil { letter-spacing: 2px; font-size: 13px; align-self: flex-start; }
   blockquote p { font-size: 22px; font-style: italic; line-height: 1.4; }
   blockquote footer { font-size: 15px; color: var(--muted); }
-  .more { margin-top: 28px; }
+  .more-reviews { margin-top: 28px; }
 
   .academy { padding-bottom: clamp(96px, 11vw, 140px); scroll-margin-top: 90px; }
-  .ap { align-items: center; padding: clamp(32px, 4.4vw, 64px); box-shadow: 0 40px 80px -50px rgba(140, 15, 73, .4); }
-  .at { display: flex; flex-direction: column; gap: 20px; }
-  .sub, .batch { max-width: 30em; }
-  .batch { color: var(--ink-strong); }
-  .at .row { margin-top: 6px; }
-  .aph { aspect-ratio: 4 / 3; overflow: hidden; }
+  .academy-panel { align-items: center; padding: clamp(32px, 4.4vw, 64px); box-shadow: 0 40px 80px -50px rgba(140, 15, 73, .4); }
+  .academy-text { display: flex; flex-direction: column; gap: 20px; }
+  .muted-text, .batch-note { max-width: 30em; }
+  .batch-note { color: var(--ink-strong); }
+  .academy-text .row { margin-top: 6px; }
+  .academy-photo { aspect-ratio: 4 / 3; overflow: hidden; }
 </style>

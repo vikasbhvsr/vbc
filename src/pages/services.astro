@@ -6,48 +6,48 @@ import { services } from '../data/services';
 ---
 
 <Page
-  title={`Services: hair, facials, waxing, spa and bridal | ${site.name}`}
-  description="The full menu at both Vaidehi studios in Ahmedabad: haircuts, colour and hair treatments, facials and skin care, threading and waxing, manicures and pedicures, body spa, and bridal makeup."
+  title={`Hair, skin, spa and bridal services | ${site.name}`}
+  description="Haircuts, colour, facials, laser, threading, waxing, manicures, body spa and bridal makeup at our two Ahmedabad studios in Naranpura and New Ranip."
 >
-  <section class="mesh intro">
+  <section class="bg-mesh services-intro">
     <div class="wrap">
-      <h1 class="bd h1">Our <em>services</em></h1>
-      <p class="lead-p">Everything we offer at both studios. Not sure what to book? Tell us on WhatsApp and we will suggest.</p>
-      <nav class="chips" aria-label="Service categories">
-        {services.map((c) => <a class="chip" href={`#${c.id}`}><Icon name={c.icon} size={20} />{c.title}</a>)}
+      <h1 class="serif title-xl">Our <em>services</em></h1>
+      <p class="page-intro">Everything we offer at both studios. Not sure what to book? Tell us on WhatsApp and we will suggest.</p>
+      <nav class="category-chips" aria-label="Service categories">
+        {services.map((category) => <a class="chip" href={`#${category.id}`}><Icon name={category.icon} size={20} />{category.title}</a>)}
       </nav>
     </div>
   </section>
 
-  {services.map((c, i) => (
-    <section id={c.id} class:list={['cat', { alt: i % 2 === 1 }]}>
+  {services.map((category, categoryIndex) => (
+    <section id={category.id} class:list={['service-category', { 'is-tinted': categoryIndex % 2 === 1 }]}>
       <div class="wrap">
-        <div class="head" data-reveal>
-          <div class="ttl">
-            <span class="ic"><Icon name={c.icon} size={32} /></span>
+        <div class="category-head" data-reveal>
+          <div class="category-title">
+            <span class="icon-circle"><Icon name={category.icon} size={32} /></span>
             <div>
-              <h2 class="bd h2s">{c.title}</h2>
-              <p class="sub">{c.intro}</p>
+              <h2 class="serif title-md">{category.title}</h2>
+              <p class="category-intro">{category.intro}</p>
             </div>
           </div>
-          <div class="row ctas">
-            {c.bridal ? (
-              <a class="btn btn-p" href={bridalWa('Hi Deepa, I would like to plan my bridal look.')}><Icon name="whatsapp" />Plan with Deepa on WhatsApp</a>
+          <div class="row category-actions">
+            {category.bridal ? (
+              <a class="btn btn-primary" href={bridalWa('Hi Deepa, I would like to plan my bridal look.')}><Icon name="whatsapp" />Plan with Deepa on WhatsApp</a>
             ) : (
-              studios.filter((s) => !c.only || s.id === c.only).map((s, j) => (
-                <a class:list={['btn', j === 0 ? 'btn-p' : 'btn-l']} href={`tel:${s.phone}`}><Icon name="phone" />Call {s.name}</a>
+              studios.filter((studio) => !category.only || studio.id === category.only).map((studio, studioIndex) => (
+                <a class:list={['btn', studioIndex === 0 ? 'btn-primary' : 'btn-outline']} href={`tel:${studio.phone}`}><Icon name="phone" />Call {studio.name}</a>
               ))
             )}
           </div>
         </div>
-        {c.groups.map((g) => (
-          <div class="grp">
-            <h3>{g.h}</h3>
-            <div class="svc" data-reveal="stagger">
-              {g.items.map(([n, d]) => (
+        {category.groups.map((group) => (
+          <div class="service-group">
+            <h3>{group.heading}</h3>
+            <div class="service-list" data-reveal="stagger">
+              {group.items.map(([service, detail]) => (
                 <div>
-                  <h4 class="bd">{n}</h4>
-                  {d && <p>{d}</p>}
+                  <h4 class="serif">{service}</h4>
+                  {detail && <p>{detail}</p>}
                 </div>
               ))}
             </div>
@@ -59,19 +59,19 @@ import { services } from '../data/services';
 </Page>
 
 <style>
-  .intro { padding: clamp(64px, 8vw, 104px) 0 40px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
-  .cat { padding: clamp(56px, 7vw, 88px) 0; background: var(--paper); scroll-margin-top: 90px; }
-  .cat.alt { background: #f4e7ed; }
-  .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px; }
-  .ttl { display: flex; gap: 22px; align-items: flex-start; }
-  .sub { color: var(--muted); max-width: 34em; margin-top: 12px; }
-  .ctas { gap: 10px; }
-  .grp { margin-top: 36px; }
-  .grp h3 { font-size: 15px; font-weight: 500; color: var(--berry); }
-  .svc { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); column-gap: 48px; margin-top: 4px; }
-  .svc > div { padding: 18px 0; border-bottom: 1px solid rgba(27, 11, 19, .12); }
+  .services-intro { padding: clamp(64px, 8vw, 104px) 0 40px; }
+  .category-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+  .service-category { padding: clamp(56px, 7vw, 88px) 0; background: var(--paper); scroll-margin-top: 90px; }
+  .service-category.is-tinted { background: #f4e7ed; }
+  .category-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px; }
+  .category-title { display: flex; gap: 22px; align-items: flex-start; }
+  .category-intro { color: var(--muted); max-width: 34em; margin-top: 12px; }
+  .category-actions { gap: 10px; }
+  .service-group { margin-top: 36px; }
+  .service-group h3 { font-size: 15px; font-weight: 500; color: var(--berry); }
+  .service-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); column-gap: 48px; margin-top: 4px; }
+  .service-list > div { padding: 18px 0; border-bottom: 1px solid rgba(27, 11, 19, .12); }
   h4 { margin: 0; font-size: 20px; font-weight: 520; color: var(--ink-strong); }
-  .svc p { margin-top: 4px; font-size: 15.5px; color: var(--body-2); }
-  @media (max-width: 560px) { .ttl .ic { width: 52px; height: 52px; } }
+  .service-list p { margin-top: 4px; font-size: 15.5px; color: var(--body-2); }
+  @media (max-width: 560px) { .category-title .icon-circle { width: 52px; height: 52px; } }
 </style>

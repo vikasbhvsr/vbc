@@ -1,7 +1,8 @@
 ---
 import { Font, getImage } from 'astro:assets';
 import '../styles/global.css';
-import { ogPhoto, site, studios } from '../data/site';
+import logo from '../assets/brand/logo.png';
+import { nav, ogPhoto, site, studios } from '../data/site';
 
 interface Props {
   title?: string;
@@ -11,41 +12,83 @@ interface Props {
 
 const { title = site.title, description = site.description, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const og = await getImage({ src: ogPhoto, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 80 });
-const ogUrl = new URL(og.src, Astro.site);
+const ogImage = await getImage({ src: ogPhoto, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 80 });
+const ogUrl = new URL(ogImage.src, Astro.site);
+
+const siteUrl = new URL('/', Astro.site).toString();
+const organizationId = `${siteUrl}#organization`;
+const logoImage = await getImage({ src: logo, format: 'png' });
+const logoUrl = new URL(logoImage.src, Astro.site).toString();
+const pageName = nav.find((link) => link.href === Astro.url.pathname)?.label;
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
     {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}#website`,
+      url: siteUrl,
+      name: site.name,
+      inLanguage: 'en-IN',
+      publisher: { '@id': organizationId },
+    },
+    {
       '@type': 'Organization',
-      '@id': `${Astro.site}#org`,
-      name: site.legalName,
-      url: Astro.site?.toString(),
+      '@id': organizationId,
+      name: site.name,
+      legalName: site.legalName,
+      url: siteUrl,
+      logo: { '@type': 'ImageObject', url: logoUrl, width: logoImage.attributes.width, height: logoImage.attributes.height },
+      image: ogUrl.toString(),
       email: site.email,
+      telephone: site.phone,
       foundingDate: site.founded,
       founder: { '@type': 'Person', name: 'Deepa Bhavsar' },
       sameAs: Object.values(site.social),
+      department: studios.map((studio) => ({ '@id': `${siteUrl}#studio-${studio.id}` })),
     },
-    ...studios.map((s) => ({
+    ...studios.map((studio) => ({
       '@type': 'BeautySalon',
-      name: `${site.name}, ${s.name}`,
-      parentOrganization: { '@id': `${Astro.site}#org` },
-      url: new URL(`/contact/#${s.id}`, Astro.site).toString(),
-      telephone: s.phone,
+      '@id': `${siteUrl}#studio-${studio.id}`,
+      name: `${site.name}, ${studio.name}`,
+      parentOrganization: { '@id': organizationId },
+      url: new URL(`/contact/#${studio.id}`, Astro.site).toString(),
+      telephone: studio.phone,
+      email: site.email,
       image: ogUrl.toString(),
+      logo: logoUrl,
       priceRange: '₹₹',
-      openingHours: 'Mo-Su 09:00-19:00',
-      hasMap: s.mapsUrl,
+      currenciesAccepted: 'INR',
+      hasMap: studio.mapsUrl,
       address: {
         '@type': 'PostalAddress',
-        streetAddress: s.street,
+        streetAddress: studio.street,
         addressLocality: 'Ahmedabad',
         addressRegion: 'Gujarat',
-        postalCode: s.postalCode,
+        postalCode: studio.postalCode,
         addressCountry: 'IN',
       },
+      geo: { '@type': 'GeoCoordinates', latitude: studio.latitude, longitude: studio.longitude },
+      openingHoursSpecification: {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+        opens: '09:00',
+        closes: '19:00',
+      },
+      areaServed: { '@type': 'City', name: 'Ahmedabad' },
+      sameAs: Object.values(site.social),
     })),
+    ...(pageName
+      ? [
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
+              { '@type': 'ListItem', position: 2, name: pageName, item: canonical.toString() },
+            ],
+          },
+        ]
+      : []),
   ],
 };
 ---
@@ -58,7 +101,7 @@ const jsonLd = {
     <title>{title}</title>
     <meta name="description" content={description} />
     {!noindex && <link rel="canonical" href={canonical} />}
-    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
     <meta name="theme-color" content="#14060E" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -72,38 +115,38 @@ const jsonLd = {
     <meta property="og:image" content={ogUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:alt" content="Bride with traditional jewellery and makeup by Vaidehi Beauty Care" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogUrl} />
+    <meta name="twitter:image:alt" content="Bride with traditional jewellery and makeup by Vaidehi Beauty Care" />
 
     <Font cssVariable="--font-bodoni" preload={[{ style: 'normal' }]} />
     <Font cssVariable="--font-jost" preload />
 
     <script is:inline>
-      // Hide [data-reveal] content until Motion fades it in; show it anyway if that script never runs.
+      // Hide [data-reveal] content until reveal.ts fades it in, and show it anyway if that script never runs.
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        var r = document.documentElement;
-        r.classList.add('reveal');
-        setTimeout(function () { if (!r.classList.contains('reveal-live')) r.classList.remove('reveal'); }, 2500);
+        var html = document.documentElement;
+        html.classList.add('reveal');
+        setTimeout(function () {
+          if (!html.classList.contains('reveal-live')) html.classList.remove('reveal');
+        }, 2500);
       }
     </script>
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
     <script is:inline define:vars={{ gtmId: site.gtmId }}>
-      // gtag() helper for tags and consent calls that expect it.
       window.dataLayer = window.dataLayer || [];
       window.gtag = function () { window.dataLayer.push(arguments); };
       window.gtag('js', new Date());
-      // Standard GTM loader (also pushes gtm.start, which GTM's page-view triggers rely on).
-      (function (w, d, s, l, i) {
-        w[l] = w[l] || [];
-        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-        var f = d.getElementsByTagName(s)[0],
-          j = d.createElement(s),
-          dl = l != 'dataLayer' ? '&l=' + l : '';
-        j.async = true;
-        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
-        f.parentNode.insertBefore(j, f);
-      })(window, document, 'script', 'dataLayer', gtmId);
+      window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+      const tagManagerScript = document.createElement('script');
+      tagManagerScript.async = true;
+      tagManagerScript.src = `https://www.googletagmanager.com/gtm.js?id=${gtmId}`;
+      document.head.append(tagManagerScript);
     </script>
   </head>
   <body>

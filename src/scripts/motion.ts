@@ -1,46 +1,45 @@
-/** Shared Motion helpers. Everything is skipped under prefers-reduced-motion. */
 import { animate } from 'motion';
 
-export const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+export const prefersReducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const ease = [0.2, 0.8, 0.2, 1] as const;
 
-interface Hooks {
-  opening?: (d: HTMLDetailsElement) => unknown;
-  closing?: (d: HTMLDetailsElement) => unknown;
-  onOpen?: (d: HTMLDetailsElement) => void;
-  onClose?: (d: HTMLDetailsElement) => void;
+interface DisclosureHooks {
+  onOpen?: () => void;
+  onClose?: () => void;
+  opening?: () => unknown;
+  closing?: () => unknown;
 }
 
-/**
- * Wrap a <details> so it animates both ways. Without JS it still opens and closes natively.
- */
-export function disclosure(d: HTMLDetailsElement, hooks: Hooks = {}) {
-  const summary = d.querySelector<HTMLElement>(':scope > summary')!;
+/** Animates a <details> element open and closed. Without JavaScript it still works natively. */
+export function disclosure(element: HTMLDetailsElement, hooks: DisclosureHooks = {}) {
+  const toggleButton = element.querySelector<HTMLElement>(':scope > summary')!;
+
   const open = async () => {
-    if (d.open) return;
-    d.open = true;
-    summary.setAttribute('aria-expanded', 'true');
-    hooks.onOpen?.(d);
-    if (!reduced()) await hooks.opening?.(d);
+    if (element.open) return;
+    element.open = true;
+    toggleButton.setAttribute('aria-expanded', 'true');
+    hooks.onOpen?.();
+    if (!prefersReducedMotion()) await hooks.opening?.();
   };
-  const close = async (focus = false) => {
-    if (!d.open || d.dataset.closing) return;
-    d.dataset.closing = '';
-    summary.setAttribute('aria-expanded', 'false');
-    if (!reduced()) await hooks.closing?.(d);
-    d.open = false;
-    delete d.dataset.closing;
-    hooks.onClose?.(d);
-    if (focus) summary.focus();
+
+  const close = async (returnFocus = false) => {
+    if (!element.open || element.dataset.closing) return;
+    element.dataset.closing = '';
+    toggleButton.setAttribute('aria-expanded', 'false');
+    if (!prefersReducedMotion()) await hooks.closing?.();
+    element.open = false;
+    delete element.dataset.closing;
+    hooks.onClose?.();
+    if (returnFocus) toggleButton.focus();
   };
-  summary.setAttribute('aria-expanded', 'false');
-  summary.addEventListener('click', (e) => {
-    e.preventDefault();
-    d.open ? close() : open();
+
+  toggleButton.setAttribute('aria-expanded', 'false');
+  toggleButton.addEventListener('click', (event) => {
+    event.preventDefault();
+    element.open ? close() : open();
   });
-  return { open, close, el: d };
+  return { open, close, element };
 }
 
-/** Fade an element up into place. */
-export const fadeUp = (el: Element | Element[] | NodeListOf<Element>, y = 8, duration = 0.5) =>
-  reduced() ? Promise.resolve() : animate(el as Element, { opacity: [0, 1], y: [y, 0] }, { duration, ease });
+export const fadeUp = (element: Element, distance = 8, duration = 0.5) =>
+  prefersReducedMotion() ? Promise.resolve() : animate(element, { opacity: [0, 1], y: [distance, 0] }, { duration, ease });

@@ -9,36 +9,36 @@ const socials = [
 ] as const;
 ---
 
-<div class="util" data-area="top_bar">
-  <div class="wrap util-in">
-    <span class="loc"><Icon name="pin" class="g" />Studios in Naranpura and New Ranip, Ahmedabad</span>
-    <span class="tels">
-      <Icon name="phone" class="g" />
-      {studios.map((s) => <a href={`tel:${s.phone}`}>{s.name} <span class="num">{s.phoneDisplay}</span></a>)}
+<div class="top-bar" data-area="top_bar">
+  <div class="wrap top-bar-inner">
+    <span class="location"><Icon name="pin" class="gold-icon" />Studios in Naranpura and New Ranip, Ahmedabad</span>
+    <span class="phone-links">
+      <Icon name="phone" class="gold-icon" />
+      {studios.map((studio) => <a href={`tel:${studio.phone}`}>{studio.name} <span class="phone-number">{studio.phoneDisplay}</span></a>)}
     </span>
-    <span class="socs">
-      {socials.map((s) => (
-        <a class="soc" href={s.href} aria-label={s.label} rel="noopener" target="_blank"><Icon name={s.icon} size={17} /></a>
+    <span class="social-links">
+      {socials.map((social) => (
+        <a class="social-link" href={social.href} aria-label={social.label} rel="noopener" target="_blank"><Icon name={social.icon} size={17} /></a>
       ))}
     </span>
   </div>
 </div>
 
 <style>
-  .util { background: var(--night); color: var(--paper); font-size: 14px; }
-  .util-in { display: flex; align-items: center; gap: 4px 20px; min-height: 44px; flex-wrap: wrap; }
-  .loc, .tels { display: inline-flex; align-items: center; gap: 8px; }
-  .tels { margin-left: auto; gap: 18px; }
-  .tels a { text-decoration: none; }
-  .tels a:hover { color: var(--blush); }
-  .util :global(.g) { color: #e0ac52; flex: none; }
-  .socs { display: flex; }
-  .soc { display: grid; place-items: center; width: 44px; height: 44px; }
-  @media (max-width: 960px) { .loc { display: none; } .tels { margin-left: 0; } .socs { margin-left: auto; } }
+  .top-bar { background: var(--night); color: var(--paper); font-size: 14px; }
+  .top-bar-inner { display: flex; align-items: center; gap: 4px 20px; min-height: 44px; flex-wrap: wrap; }
+  .location, .phone-links { display: inline-flex; align-items: center; gap: 8px; }
+  .phone-links { margin-left: auto; gap: 18px; }
+  .phone-links a { text-decoration: none; }
+  .phone-links a:hover { color: var(--blush); }
+  .top-bar :global(.gold-icon) { color: #e0ac52; flex: none; }
+  .social-links { display: flex; }
+  .social-link { display: grid; place-items: center; width: 44px; height: 44px; }
+  @media (max-width: 960px) { .location { display: none; } .phone-links { margin-left: 0; } .social-links { margin-left: auto; } }
   @media (max-width: 600px) {
-    .socs, .tels :global(.g) { display: none; }
-    .tels { justify-content: space-between; width: 100%; gap: 12px; min-height: 44px; }
-    .num { display: block; font-weight: 500; }
-    .tels a { padding: 6px 0; line-height: 1.3; }
+    .social-links, .phone-links :global(.gold-icon) { display: none; }
+    .phone-links { justify-content: space-between; width: 100%; gap: 12px; min-height: 44px; }
+    .phone-number { display: block; font-weight: 500; }
+    .phone-links a { padding: 6px 0; line-height: 1.3; }
   }
 </style>

@@ -5,14 +5,14 @@ const [naranpura, ranip] = studios;
 ---
 
 <section id="reviews" class="section reviews">
-  <span class="bd quote-mark" aria-hidden="true">“</span>
-  <div class="wrap inner">
-    <div class="grid2 head" data-reveal>
-      <h2 class="bd h2">What our clients <em>say</em></h2>
+  <span class="serif quote-mark" aria-hidden="true">“</span>
+  <div class="wrap reviews-inner">
+    <div class="two-column reviews-head" data-reveal>
+      <h2 class="serif title-lg">What our clients <em>say</em></h2>
       <div class="score">
-        <span class="bd rose big">{site.rating.value}</span>
+        <span class="serif text-rose-foil score-number">{site.rating.value}</span>
         <p>
-          <span class="foil stars" aria-hidden="true">★★★★★</span>
+          <span class="text-gold-foil stars" aria-hidden="true">★★★★★</span>
           <span class="sr-only">Rated {site.rating.value} out of 5.</span><br />
           {naranpura.reviews} reviews for {naranpura.name}<br />
           {ranip.reviews} reviews for {ranip.name}
@@ -20,30 +20,30 @@ const [naranpura, ranip] = studios;
       </div>
     </div>
 
-    <div class="list" data-reveal="stagger">
-      {reviews.map((v) => (
-        <blockquote class="rv">
-          <span class="foil s" aria-hidden="true">★★★★★</span>
-          <p class="bd">“{v.text}”</p>
-          <footer>{v.name}, {v.place}</footer>
+    <div class="review-list" data-reveal="stagger">
+      {reviews.map((review) => (
+        <blockquote class="review">
+          <span class="text-gold-foil review-stars" aria-hidden="true">★★★★★</span>
+          <p class="serif">“{review.text}”</p>
+          <footer>{review.name}, {review.place}</footer>
         </blockquote>
       ))}
     </div>
 
-    <div class="row more">
-      {studios.map((s) => (
-        <a class="btn btn-l" href={s.mapsUrl} rel="noopener" target="_blank">Read {s.name} reviews</a>
+    <div class="row review-links">
+      {studios.map((studio) => (
+        <a class="btn btn-outline" href={studio.mapsUrl} rel="noopener" target="_blank">Read {studio.name} reviews</a>
       ))}
     </div>
 
-    <div class="silk cta">
+    <div class="bg-silk review-cta">
       <div>
-        <h3 class="bd"><Icon name="heart" size={30} class="hrt" />Visited us recently?</h3>
+        <h3 class="serif"><Icon name="heart" size={30} class="heart-icon" />Visited us recently?</h3>
         <p>A Google review takes a minute and helps other women find us. Deepa reads every one.</p>
       </div>
       <div class="row">
-        <a class="btn btn-p" href={naranpura.mapsUrl} rel="noopener" target="_blank">Review {naranpura.name}</a>
-        <a class="btn btn-w" href={ranip.mapsUrl} rel="noopener" target="_blank">Review {ranip.name}</a>
+        <a class="btn btn-primary" href={naranpura.mapsUrl} rel="noopener" target="_blank">Review {naranpura.name}</a>
+        <a class="btn btn-outline-light" href={ranip.mapsUrl} rel="noopener" target="_blank">Review {ranip.name}</a>
       </div>
     </div>
   </div>
@@ -61,29 +61,29 @@ const [naranpura, ranip] = studios;
     position: absolute; right: -.04em; top: -.18em; font-size: clamp(260px, 34vw, 480px); font-style: italic;
     color: rgba(217, 26, 110, .06); line-height: 1; pointer-events: none;
   }
-  .inner { position: relative; }
-  .head { align-items: end; }
+  .reviews-inner { position: relative; }
+  .reviews-head { align-items: end; }
   .score { display: flex; align-items: center; gap: 22px; }
   .score p { color: var(--muted); }
-  .big { font-size: clamp(72px, 8vw, 104px); line-height: 1; }
+  .score-number { font-size: clamp(72px, 8vw, 104px); line-height: 1; }
   .stars { letter-spacing: 3px; font-size: 20px; }
-  .list {
+  .review-list {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
     margin-top: 48px; border-top: 1px solid rgba(27, 11, 19, .18);
   }
-  .rv { padding: 30px 28px 30px 0; border-bottom: 1px solid rgba(27, 11, 19, .12); display: flex; flex-direction: column; gap: 16px; }
-  .rv .s { letter-spacing: 2px; font-size: 13px; align-self: flex-start; }
-  .rv p { font-size: 21px; font-weight: 420; line-height: 1.4; font-style: italic; color: var(--ink-strong); }
-  .rv footer { font-size: 15px; color: var(--muted); }
-  .more { margin-top: 36px; }
-  .cta {
+  .review { padding: 30px 28px 30px 0; border-bottom: 1px solid rgba(27, 11, 19, .12); display: flex; flex-direction: column; gap: 16px; }
+  .review .review-stars { letter-spacing: 2px; font-size: 13px; align-self: flex-start; }
+  .review p { font-size: 21px; font-weight: 420; line-height: 1.4; font-style: italic; color: var(--ink-strong); }
+  .review footer { font-size: 15px; color: var(--muted); }
+  .review-links { margin-top: 36px; }
+  .review-cta {
     margin-top: 56px; color: var(--paper); padding: clamp(28px, 4vw, 44px);
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
     box-shadow: 0 30px 60px -36px rgba(20, 6, 14, .6);
   }
-  .cta h3 { font-size: 30px; display: flex; align-items: center; gap: 12px; }
-  .cta :global(.hrt) { color: var(--pink); }
-  .cta p { color: var(--mist); margin-top: 6px; max-width: 30em; }
-  .cta .btn-p { background-color: var(--rose-2); }
-  .cta .row { gap: 12px; }
+  .review-cta h3 { font-size: 30px; display: flex; align-items: center; gap: 12px; }
+  .review-cta :global(.heart-icon) { color: var(--pink); }
+  .review-cta p { color: var(--mist); margin-top: 6px; max-width: 30em; }
+  .review-cta .btn-primary { background-color: var(--rose-2); }
+  .review-cta .row { gap: 12px; }
 </style>

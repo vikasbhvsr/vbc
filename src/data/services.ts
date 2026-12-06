@@ -1,19 +1,17 @@
 import type { IconName } from './icons';
 
-export interface ServiceGroup { h: string; items: ([string] | [string, string])[] }
+export interface ServiceGroup { heading: string; items: ([string] | [string, string])[] }
 export interface ServiceCategory {
   id: string;
   title: string;
   icon: IconName;
   intro: string;
-  /** Bridal CTAs go to Deepa on WhatsApp. */
   bridal?: boolean;
   /** Offered at one studio only: show only that studio's call button. */
   only?: 'naranpura' | 'ranip';
   groups: ServiceGroup[];
 }
 
-/** Full menu shown on /services, grouped as in the design. */
 export const services: ServiceCategory[] = [
   {
     id: 'hair',
@@ -22,7 +20,7 @@ export const services: ServiceCategory[] = [
     intro: 'Cuts shaped to your face, colour with L’Oréal and Matrix, and treatments that fix the problem, not just the look.',
     groups: [
       {
-        h: 'Haircuts',
+        heading: 'Haircuts',
         items: [
           ['Fringes, bangs and flicks'],
           ['Straight, U, V and round cuts', 'Gives shape to the ends of the hair.'],
@@ -33,7 +31,7 @@ export const services: ServiceCategory[] = [
         ],
       },
       {
-        h: 'Styling',
+        heading: 'Styling',
         items: [
           ['Hair wash with relaxing massage', 'With or without conditioning.'],
           ['Blow-dry', 'Finished to suit your cut.'],
@@ -42,7 +40,7 @@ export const services: ServiceCategory[] = [
         ],
       },
       {
-        h: 'Colour',
+        heading: 'Colour',
         items: [
           ['Root touch-up', 'Matrix, L’Oréal Majirel or INOA, or your own product.'],
           ['Global colour'],
@@ -50,7 +48,7 @@ export const services: ServiceCategory[] = [
         ],
       },
       {
-        h: 'Treatments',
+        heading: 'Treatments',
         items: [
           ['Hair spa', 'V-Spa, classic and L’Oréal hair spa.'],
           ['Deep conditioning', 'L’Oréal Power-Dose.'],
@@ -70,7 +68,7 @@ export const services: ServiceCategory[] = [
     intro: 'Facials chosen for your skin type, from a quick glow to a full anti-ageing course.',
     groups: [
       {
-        h: 'Quick facials',
+        heading: 'Quick facials',
         items: [
           ['Regular, refreshing and herbal'],
           ['Instant Glow and Glow & Fair', 'A fast glow before an event.'],
@@ -80,7 +78,7 @@ export const services: ServiceCategory[] = [
         ],
       },
       {
-        h: 'Classic facials',
+        heading: 'Classic facials',
         items: [
           ['Refreshing facial', 'Deep cleans and balances the skin, leaving it refreshed and hydrated.'],
           ['Hydravitals and Puravitals', 'For normal-to-dry and normal-to-oily skin.'],
@@ -90,7 +88,7 @@ export const services: ServiceCategory[] = [
         ],
       },
       {
-        h: 'Advanced and anti-ageing',
+        heading: 'Advanced and anti-ageing',
         items: [
           ['Anti-ageing facial', 'Multi-vitamin treatment for acne and ageing skin.'],
           ['Skin tightening', 'Recommended for wrinkled and sagging skin.'],
@@ -100,7 +98,7 @@ export const services: ServiceCategory[] = [
         ],
       },
       {
-        h: 'Treatments',
+        heading: 'Treatments',
         items: [
           ['Acne and adult acne'],
           ['Pigmentation'],
@@ -119,14 +117,14 @@ export const services: ServiceCategory[] = [
     only: 'naranpura',
     groups: [
       {
-        h: 'Hair',
+        heading: 'Hair',
         items: [
           ['Laser hair removal', 'Face, underarms, arms, legs or full body.'],
           ['Laser hair bleach', 'Lightens fine facial hair.'],
         ],
       },
       {
-        h: 'Skin',
+        heading: 'Skin',
         items: [
           ['Laser photo facial'],
           ['Carbon peel', 'Deep cleans pores and brightens.'],
@@ -136,7 +134,7 @@ export const services: ServiceCategory[] = [
         ],
       },
       {
-        h: 'Removal',
+        heading: 'Removal',
         items: [
           ['Pigmentation and melasma'],
           ['Acne and acne marks'],
@@ -155,7 +153,7 @@ export const services: ServiceCategory[] = [
     intro: 'Quick, hygienic hair removal, with gentler options for sensitive skin.',
     groups: [
       {
-        h: 'Threading',
+        heading: 'Threading',
         items: [
           ['Eyebrows, forehead and upper lip'],
           ['Chin, neck, cheeks and side locks'],
@@ -163,7 +161,7 @@ export const services: ServiceCategory[] = [
         ],
       },
       {
-        h: 'Waxing',
+        heading: 'Waxing',
         items: [
           ['Regular wax'],
           ['Fruit wax', 'Kinder to the skin than regular wax.'],
@@ -174,7 +172,7 @@ export const services: ServiceCategory[] = [
         ],
       },
       {
-        h: 'Bleach and D-Tan',
+        heading: 'Bleach and D-Tan',
         items: [
           ['Bleach', 'Face and body.'],
           ['D-Tan', 'Including Vaidehi’s special D-Tan.'],
@@ -189,7 +187,7 @@ export const services: ServiceCategory[] = [
     intro: 'Manicures and pedicures that feel like a treat, plus real care for tired feet.',
     groups: [
       {
-        h: 'Spa range',
+        heading: 'Spa range',
         items: [
           ['Paraffin'],
           ['Orange peel and skin polishing'],
@@ -200,7 +198,7 @@ export const services: ServiceCategory[] = [
         ],
       },
       {
-        h: 'Aroma range',
+        heading: 'Aroma range',
         items: [
           ['Basic and wine (vino)'],
           ['Aroma and whitening'],
@@ -210,7 +208,7 @@ export const services: ServiceCategory[] = [
         ],
       },
       {
-        h: 'Nail extensions',
+        heading: 'Nail extensions',
         items: [
           ['Gel extensions'],
           ['Poly gel extensions'],
@@ -219,7 +217,7 @@ export const services: ServiceCategory[] = [
         ],
       },
       {
-        h: 'Foot care',
+        heading: 'Foot care',
         items: [
           ['Heel Peel', 'Removes calluses and cracked skin without razor scraping, leaving feet soft.'],
         ],
@@ -233,7 +231,7 @@ export const services: ServiceCategory[] = [
     intro: 'Time out for the whole body.',
     groups: [
       {
-        h: 'Treatments',
+        heading: 'Treatments',
         items: [
           ['Body massage', 'Oil or cream.'],
           ['Body wrapping'],
@@ -244,7 +242,7 @@ export const services: ServiceCategory[] = [
         ],
       },
       {
-        h: 'Skin whitening',
+        heading: 'Skin whitening',
         items: [
           ['Skin whitening with peel'],
           ['Bridal special skin whitening', 'Planned into the pre-bridal weeks.'],
@@ -260,7 +258,7 @@ export const services: ServiceCategory[] = [
     bridal: true,
     groups: [
       {
-        h: 'For the bride',
+        heading: 'For the bride',
         items: [
           ['Bridal makeup and hair', 'Wedding-day look with draping.'],
           ['Bridal trial'],
@@ -270,7 +268,7 @@ export const services: ServiceCategory[] = [
         ],
       },
       {
-        h: 'For everyone',
+        heading: 'For everyone',
         items: [
           ['Party makeup and hair'],
           ['Sider makeup', 'For bridesmaids and close family.'],

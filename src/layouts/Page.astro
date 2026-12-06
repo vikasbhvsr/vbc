@@ -1,5 +1,4 @@
 ---
-/** Shared chrome for every page: utility bar, header, closing band, footer and the floating call button. */
 import Base from './Base.astro';
 import UtilityBar from '../components/UtilityBar.astro';
 import Header from '../components/Header.astro';
@@ -25,7 +24,7 @@ const { band = true, ...meta } = Astro.props;
     {band && <ClosingBand />}
   </main>
   <Footer />
-  <CallChooser variant="fab" />
+  <CallChooser variant="floating" />
 </Base>
 
 <script>
