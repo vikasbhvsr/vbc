@@ -1,0 +1,33 @@
+---
+/** Shared chrome for every page: utility bar, header, closing band, footer and the floating call button. */
+import Base from './Base.astro';
+import UtilityBar from '../components/UtilityBar.astro';
+import Header from '../components/Header.astro';
+import ClosingBand from '../components/ClosingBand.astro';
+import Footer from '../components/Footer.astro';
+import CallChooser from '../components/CallChooser.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+  /** Set false when the page renders the closing band itself (home puts it inside Visit). */
+  band?: boolean;
+}
+const { band = true, ...meta } = Astro.props;
+---
+
+<Base {...meta}>
+  <UtilityBar />
+  <Header />
+  <main id="main">
+    <slot />
+    {band && <ClosingBand />}
+  </main>
+  <Footer />
+  <CallChooser variant="fab" />
+</Base>
+
+<script>
+  import '../scripts/reveal';
+</script>

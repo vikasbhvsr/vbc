@@ -1,0 +1,47 @@
+---
+import { Picture } from 'astro:assets';
+import { aboutPhoto, pending, site } from '../data/site';
+---
+
+<section id="about" class="section mesh about">
+  <span class="bd year" aria-hidden="true">{site.founded}</span>
+  <div class="wrap grid2 in">
+    <figure class="gal photo">
+      <Picture formats={['avif', 'webp']}
+        class="ph"
+        src={aboutPhoto.src}
+        alt={aboutPhoto.alt}
+        widths={[400, 600, 1000]}
+        sizes="(min-width: 600px) 500px, 100vw"
+        style={`object-position:${aboutPhoto.pos}`}
+      />
+    </figure>
+    <div class="txt" data-reveal>
+      <h2 class="bd h2">Deepa Bhavsar</h2>
+      <p class="lead">
+        Hairstylist and bridal specialist with {site.years} years in the industry. Self-taught, then certified by L’Oréal, Georgiy Kot and Vidal Sassoon. Clients
+        say she explains every step before she starts, and that is the habit she trains into her team.
+      </p>
+      <p class="sub">
+        Vaidehi has served women in Ahmedabad since {site.founded}. Today there are two studios, and an academy where Deepa
+        passes on what she has learned to the next generation.
+      </p>
+      {pending.deepaQuote && <p class="bd quote">{pending.deepaQuote}</p>}
+    </div>
+  </div>
+</section>
+
+<style>
+  .about { overflow: hidden; }
+  .year {
+    position: absolute; left: 50%; bottom: -.2em; font-size: clamp(180px, 24vw, 340px); font-style: italic;
+    color: rgba(184, 132, 43, .09); line-height: 1; pointer-events: none;
+  }
+  .in { align-items: center; position: relative; }
+  .photo { aspect-ratio: 4 / 5; max-width: 500px; outline: 1px solid var(--gold); outline-offset: 14px; }
+  .txt { display: flex; flex-direction: column; gap: 22px; }
+  .lead { font-size: 19px; max-width: 32em; }
+  .sub { color: var(--muted); max-width: 32em; }
+  .quote { font-style: italic; font-size: 22px; color: var(--berry); }
+  @media (max-width: 600px) { .photo { margin: 14px; } }
+</style>

@@ -1,0 +1,89 @@
+---
+import Icon from './Icon.astro';
+import { reviews, site, studios } from '../data/site';
+const [naranpura, ranip] = studios;
+---
+
+<section id="reviews" class="section reviews">
+  <span class="bd quote-mark" aria-hidden="true">“</span>
+  <div class="wrap inner">
+    <div class="grid2 head" data-reveal>
+      <h2 class="bd h2">What our clients <em>say</em></h2>
+      <div class="score">
+        <span class="bd rose big">{site.rating.value}</span>
+        <p>
+          <span class="foil stars" aria-hidden="true">★★★★★</span>
+          <span class="sr-only">Rated {site.rating.value} out of 5.</span><br />
+          {naranpura.reviews} reviews for {naranpura.name}<br />
+          {ranip.reviews} reviews for {ranip.name}
+        </p>
+      </div>
+    </div>
+
+    <div class="list" data-reveal="stagger">
+      {reviews.map((v) => (
+        <blockquote class="rv">
+          <span class="foil s" aria-hidden="true">★★★★★</span>
+          <p class="bd">“{v.text}”</p>
+          <footer>{v.name}, {v.place}</footer>
+        </blockquote>
+      ))}
+    </div>
+
+    <div class="row more">
+      {studios.map((s) => (
+        <a class="btn btn-l" href={s.mapsUrl} rel="noopener" target="_blank">Read {s.name} reviews</a>
+      ))}
+    </div>
+
+    <div class="silk cta">
+      <div>
+        <h3 class="bd"><Icon name="heart" size={30} class="hrt" />Visited us recently?</h3>
+        <p>A Google review takes a minute and helps other women find us. Deepa reads every one.</p>
+      </div>
+      <div class="row">
+        <a class="btn btn-p" href={naranpura.mapsUrl} rel="noopener" target="_blank">Review {naranpura.name}</a>
+        <a class="btn btn-w" href={ranip.mapsUrl} rel="noopener" target="_blank">Review {ranip.name}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .reviews {
+    overflow: hidden;
+    background:
+      radial-gradient(60% 50% at 100% 0%, rgba(242, 100, 155, .18), transparent 70%),
+      radial-gradient(50% 40% at 0% 100%, rgba(224, 172, 82, .16), transparent 70%),
+      linear-gradient(180deg, #f4e7ed, #faf0f3);
+  }
+  .quote-mark {
+    position: absolute; right: -.04em; top: -.18em; font-size: clamp(260px, 34vw, 480px); font-style: italic;
+    color: rgba(217, 26, 110, .06); line-height: 1; pointer-events: none;
+  }
+  .inner { position: relative; }
+  .head { align-items: end; }
+  .score { display: flex; align-items: center; gap: 22px; }
+  .score p { color: var(--muted); }
+  .big { font-size: clamp(72px, 8vw, 104px); line-height: 1; }
+  .stars { letter-spacing: 3px; font-size: 20px; }
+  .list {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+    margin-top: 48px; border-top: 1px solid rgba(27, 11, 19, .18);
+  }
+  .rv { padding: 30px 28px 30px 0; border-bottom: 1px solid rgba(27, 11, 19, .12); display: flex; flex-direction: column; gap: 16px; }
+  .rv .s { letter-spacing: 2px; font-size: 13px; align-self: flex-start; }
+  .rv p { font-size: 21px; font-weight: 420; line-height: 1.4; font-style: italic; color: var(--ink-strong); }
+  .rv footer { font-size: 15px; color: var(--muted); }
+  .more { margin-top: 36px; }
+  .cta {
+    margin-top: 56px; color: var(--paper); padding: clamp(28px, 4vw, 44px);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+    box-shadow: 0 30px 60px -36px rgba(20, 6, 14, .6);
+  }
+  .cta h3 { font-size: 30px; display: flex; align-items: center; gap: 12px; }
+  .cta :global(.hrt) { color: var(--pink); }
+  .cta p { color: var(--mist); margin-top: 6px; max-width: 30em; }
+  .cta .btn-p { background-color: var(--rose-2); }
+  .cta .row { gap: 12px; }
+</style>

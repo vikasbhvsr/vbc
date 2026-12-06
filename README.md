@@ -1,30 +1,24 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Vaidehi Beauty Care website
 
-## Getting Started
+Static [Astro](https://astro.build) site, deployed to Cloudflare as Workers static assets.
 
-First, run the development server:
+## Commands
 
-```bash
-npm run dev
-# or
-yarn dev
-```
+| Command          | What it does                                              |
+| ---------------- | --------------------------------------------------------- |
+| `npm run dev`    | Local dev server                                          |
+| `npm run check`  | Type-check `.astro` and `.ts` files                       |
+| `npm run build`  | Build to `dist/` (images, fonts, sitemap, robots.txt)     |
+| `npm run preview`| Build, then serve `dist/` with Wrangler as Cloudflare will |
+| `npm run deploy` | Build and deploy with `wrangler deploy`                   |
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things live
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/import?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+- `src/pages/` has five pages: home, `services`, `bridal`, `about` (with the academy) and `contact`.
+- `src/data/site.ts` holds the copy: contact details, studios, moments, reviews. `src/data/services.ts` is the full service menu. `pending` in `site.ts` lists facts still to confirm; anything left `null` stays hidden.
+- `src/layouts/Page.astro` wraps every page in the shared utility bar, header, closing band, footer and floating call button. `src/layouts/Base.astro` has the head, SEO, JSON-LD and GTM.
+- Animation uses [Motion](https://motion.dev) (`motion` package, vanilla API): the mobile menu sheet, the call chooser, the "What brings you in?" panel, the Bridal lightbox, and scroll reveals on elements marked `data-reveal` (`src/scripts/`). All of it is skipped under `prefers-reduced-motion`.
+- `src/components/` holds the home page sections and the shared pieces, such as `CallChooser` (studio phones, plus WhatsApp to Deepa for bridal).
+- Photos in `src/assets/photos/` are resized to AVIF/WebP at build time by `astro:assets`.
+- Fonts (Bodoni Moda, Jost) are configured in `astro.config.mjs` and self-hosted at build time by the Astro Fonts API.
+- `public/_redirects` sends retired Next.js URLs (`/gallery`, `/offers`) to their new homes; `public/_headers` sets caching.

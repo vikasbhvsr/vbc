@@ -1,0 +1,28 @@
+---
+import Page from '../layouts/Page.astro';
+import { site } from '../data/site';
+---
+
+<Page title={`Page not found | ${site.name}`} noindex band={false}>
+  <section class="silk nf">
+    <div class="wrap in">
+      <p class="code">404</p>
+      <h1 class="bd">We couldn’t find <em>this page</em></h1>
+      <p class="msg">The page may have moved. Try our services, bridal work or contact details instead.</p>
+      <div class="row">
+        <a class="btn btn-p" href="/">Take me home</a>
+        <a class="btn btn-w" href="/services/">See our services</a>
+        <a class="btn btn-w" href="/contact/">Contact a studio</a>
+      </div>
+    </div>
+  </section>
+</Page>
+
+<style>
+  .nf { color: var(--paper); padding: clamp(96px, 14vw, 180px) 0; }
+  .in { display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
+  .code { font-size: 15px; letter-spacing: .2em; color: var(--blush); }
+  h1 { font-size: clamp(44px, 6vw, 80px); max-width: 12em; }
+  h1 em { font-weight: 420; color: var(--blush); }
+  .msg { color: var(--mist); max-width: 32em; font-size: 19px; }
+</style>

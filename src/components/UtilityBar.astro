@@ -1,0 +1,44 @@
+---
+import Icon from './Icon.astro';
+import { site, studios } from '../data/site';
+
+const socials = [
+  { href: site.social.instagram, label: 'Instagram', icon: 'ig' },
+  { href: site.social.facebook, label: 'Facebook', icon: 'facebook' },
+  { href: site.social.youtube, label: 'YouTube', icon: 'youtube' },
+] as const;
+---
+
+<div class="util">
+  <div class="wrap util-in">
+    <span class="loc"><Icon name="pin" class="g" />Studios in Naranpura and New Ranip, Ahmedabad</span>
+    <span class="tels">
+      <Icon name="phone" class="g" />
+      {studios.map((s) => <a href={`tel:${s.phone}`}>{s.name} <span class="num">{s.phoneDisplay}</span></a>)}
+    </span>
+    <span class="socs">
+      {socials.map((s) => (
+        <a class="soc" href={s.href} aria-label={s.label} rel="noopener" target="_blank"><Icon name={s.icon} size={17} /></a>
+      ))}
+    </span>
+  </div>
+</div>
+
+<style>
+  .util { background: var(--night); color: var(--paper); font-size: 14px; }
+  .util-in { display: flex; align-items: center; gap: 4px 20px; min-height: 44px; flex-wrap: wrap; }
+  .loc, .tels { display: inline-flex; align-items: center; gap: 8px; }
+  .tels { margin-left: auto; gap: 18px; }
+  .tels a { text-decoration: none; }
+  .tels a:hover { color: var(--blush); }
+  .util :global(.g) { color: #e0ac52; flex: none; }
+  .socs { display: flex; }
+  .soc { display: grid; place-items: center; width: 44px; height: 44px; }
+  @media (max-width: 960px) { .loc { display: none; } .tels { margin-left: 0; } .socs { margin-left: auto; } }
+  @media (max-width: 600px) {
+    .socs, .tels :global(.g) { display: none; }
+    .tels { justify-content: space-between; width: 100%; gap: 12px; min-height: 44px; }
+    .num { display: block; font-weight: 500; }
+    .tels a { padding: 6px 0; line-height: 1.3; }
+  }
+</style>

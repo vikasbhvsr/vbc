@@ -1,0 +1,46 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import { gallery, site } from '../data/site';
+---
+
+<section id="work" class="section mesh">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <h2 class="bd h2 t">Brides we have <em>dressed</em></h2>
+      <p class="lede">Makeup, hair and draping by Deepa and her team. Every look starts with a trial.</p>
+    </div>
+    <div class="grid" data-reveal="stagger">
+      {gallery.map((g) => (
+        <figure class="gal" style={`--span:${g.span};aspect-ratio:${g.ratio}`}>
+          <Picture formats={['avif', 'webp']}
+            class="ph"
+            src={g.src}
+            alt={g.alt}
+            widths={[480, 720, 1080, 1440]}
+            sizes={`(min-width: 900px) ${Math.round((g.span / 12) * 100)}vw, 100vw`}
+            style={g.pos ? `object-position:${g.pos}` : undefined}
+          />
+          <figcaption>{g.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+    <div class="row more">
+      <a class="btn btn-l" href={site.social.instagram} rel="noopener" target="_blank" ><Icon name="instagram" size={20} />More on Instagram</a>
+      <a class="btn btn-l" href={site.social.youtube} rel="noopener" target="_blank">Watch on YouTube</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .t { max-width: 11em; }
+  .section-head { margin-bottom: 40px; }
+  .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 18px); }
+  .grid figure { grid-column: span var(--span); }
+  .more { margin-top: 28px; }
+  @media (max-width: 899px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid figure { grid-column: span 1; aspect-ratio: 4 / 5 !important; }
+    .grid figure:first-child { grid-column: span 2; aspect-ratio: 3 / 2 !important; }
+  }
+</style>

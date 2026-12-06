@@ -1,0 +1,81 @@
+---
+import Page from '../layouts/Page.astro';
+import Icon from '../components/Icon.astro';
+import { bridalWa, site, studios } from '../data/site';
+---
+
+<Page
+  title={`Contact our Naranpura and New Ranip studios | ${site.name}`}
+  description="Addresses, phone numbers and directions for Vaidehi Beauty Care in Naranpura and New Ranip, Ahmedabad. Call a studio to book, or message Deepa on WhatsApp for bridal."
+>
+  <section class="mesh intro">
+    <div class="wrap">
+      <h1 class="bd h1">Visit or <em>message us</em></h1>
+      <p class="lead-p">Two studios in Ahmedabad. Call the one nearest you, or message us and we will find you a time.</p>
+      <div class="ways" data-reveal="stagger">
+        {studios.map((s) => (
+          <a href={`tel:${s.phone}`} class="chip way">
+            <Icon name="phone" size={34} /><span class="bd">Call {s.name}</span><span class="d">{s.phoneDisplay}</span>
+          </a>
+        ))}
+        <a href={bridalWa()} class="chip way">
+          <Icon name="whatsapp" size={34} /><span class="bd">Bridal? Message Deepa</span><span class="d">WhatsApp {site.phoneDisplay}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="studios">
+    <div class="wrap grid2 sg" data-reveal="stagger">
+      {studios.map((s) => (
+        <div class="panel st" id={s.id}>
+          <iframe
+            class="map"
+            src={s.mapEmbed}
+            title={`Map of the ${s.name} studio`}
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+          <h2 class="bd">{s.name}</h2>
+          <p class="ln addr"><Icon name="pin" class="li" /><span>{s.address}</span></p>
+          <p class="ln"><Icon name="clock" class="li" /><span>{site.hours}</span></p>
+          {s.laser && <p class="laser">Laser treatments are offered here.</p>}
+          <a class="rt" href={s.mapsUrl} rel="noopener" target="_blank">
+            <Icon name="heart" size={20} />
+            <span>Read {s.reviews} Google reviews</span>
+          </a>
+          <div class="row">
+            <a class="btn btn-p" href={s.mapsUrl} rel="noopener" target="_blank">Get directions</a>
+            <a class="btn btn-l" href={`tel:${s.phone}`}>Call {s.phoneDisplay}</a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+</Page>
+
+
+<style>
+  .intro { padding: clamp(64px, 8vw, 104px) 0 48px; }
+  .ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 14px; margin-top: 36px; }
+  .way { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 28px; background: var(--paper); }
+  .way .bd { font-size: 26px; color: var(--ink-strong); }
+  .way .d { color: var(--muted); font-size: 15px; }
+
+  .studios { padding: 48px 0 clamp(72px, 9vw, 112px); }
+  .sg { gap: 24px; }
+  .st { padding: clamp(26px, 3.4vw, 40px); display: flex; flex-direction: column; gap: 16px; box-shadow: 0 30px 60px -40px rgba(140, 15, 73, .3); scroll-margin-top: 90px; }
+  .map { width: 100%; aspect-ratio: 16 / 9; border: 0; background: #ebdce3; display: block; }
+  .st h2 { font-size: 36px; }
+  .ln { display: flex; gap: 10px; color: var(--body-2); }
+  .ln :global(.li) { color: #e0ac52; flex: none; margin-top: 4px; }
+  .addr { color: var(--body-2); }
+  .laser { color: var(--berry); font-weight: 500; }
+  /* The 4.8 is the combined rating, so per-studio cards show their review count only. */
+  .rt { display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; color: var(--berry); font-weight: 500; text-underline-offset: 4px; }
+  .rt :global(svg) { color: var(--rose); }
+  .st .row { gap: 12px; margin-top: 4px; }
+
+</style>

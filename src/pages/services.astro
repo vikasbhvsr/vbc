@@ -1,0 +1,77 @@
+---
+import Page from '../layouts/Page.astro';
+import Icon from '../components/Icon.astro';
+import { bridalWa, site, studios } from '../data/site';
+import { services } from '../data/services';
+---
+
+<Page
+  title={`Services: hair, facials, waxing, spa and bridal | ${site.name}`}
+  description="The full menu at both Vaidehi studios in Ahmedabad: haircuts, colour and hair treatments, facials and skin care, threading and waxing, manicures and pedicures, body spa, and bridal makeup."
+>
+  <section class="mesh intro">
+    <div class="wrap">
+      <h1 class="bd h1">Our <em>services</em></h1>
+      <p class="lead-p">Everything we offer at both studios. Not sure what to book? Tell us on WhatsApp and we will suggest.</p>
+      <nav class="chips" aria-label="Service categories">
+        {services.map((c) => <a class="chip" href={`#${c.id}`}><Icon name={c.icon} size={20} />{c.title}</a>)}
+      </nav>
+    </div>
+  </section>
+
+  {services.map((c, i) => (
+    <section id={c.id} class:list={['cat', { alt: i % 2 === 1 }]}>
+      <div class="wrap">
+        <div class="head" data-reveal>
+          <div class="ttl">
+            <span class="ic"><Icon name={c.icon} size={32} /></span>
+            <div>
+              <h2 class="bd h2s">{c.title}</h2>
+              <p class="sub">{c.intro}</p>
+            </div>
+          </div>
+          <div class="row ctas">
+            {c.bridal ? (
+              <a class="btn btn-p" href={bridalWa('Hi Deepa, I would like to plan my bridal look.')}><Icon name="whatsapp" />Plan with Deepa on WhatsApp</a>
+            ) : (
+              studios.filter((s) => !c.only || s.id === c.only).map((s, j) => (
+                <a class:list={['btn', j === 0 ? 'btn-p' : 'btn-l']} href={`tel:${s.phone}`}><Icon name="phone" />Call {s.name}</a>
+              ))
+            )}
+          </div>
+        </div>
+        {c.groups.map((g) => (
+          <div class="grp">
+            <h3>{g.h}</h3>
+            <div class="svc" data-reveal="stagger">
+              {g.items.map(([n, d]) => (
+                <div>
+                  <h4 class="bd">{n}</h4>
+                  {d && <p>{d}</p>}
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  ))}
+</Page>
+
+<style>
+  .intro { padding: clamp(64px, 8vw, 104px) 0 40px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+  .cat { padding: clamp(56px, 7vw, 88px) 0; background: var(--paper); scroll-margin-top: 90px; }
+  .cat.alt { background: #f4e7ed; }
+  .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px; }
+  .ttl { display: flex; gap: 22px; align-items: flex-start; }
+  .sub { color: var(--muted); max-width: 34em; margin-top: 12px; }
+  .ctas { gap: 10px; }
+  .grp { margin-top: 36px; }
+  .grp h3 { font-size: 15px; font-weight: 500; color: var(--berry); }
+  .svc { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); column-gap: 48px; margin-top: 4px; }
+  .svc > div { padding: 18px 0; border-bottom: 1px solid rgba(27, 11, 19, .12); }
+  h4 { margin: 0; font-size: 20px; font-weight: 520; color: var(--ink-strong); }
+  .svc p { margin-top: 4px; font-size: 15.5px; color: var(--body-2); }
+  @media (max-width: 560px) { .ttl .ic { width: 52px; height: 52px; } }
+</style>

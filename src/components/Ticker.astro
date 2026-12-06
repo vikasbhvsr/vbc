@@ -1,0 +1,35 @@
+---
+import { tickerWords } from '../data/site';
+
+// Two copies so the loop at -50% is seamless.
+const words = [...tickerWords, ...tickerWords];
+---
+
+<div class="strip" aria-hidden="true">
+  <div class="marq bd">
+    {words.map(([t, moment]) => (
+      <span class="it">
+        <a class="mw" href={`#moment-${moment}`} tabindex="-1" data-moment={moment}>{t}</a>
+        <span class="dot" />
+      </span>
+    ))}
+  </div>
+</div>
+
+<style>
+  .strip {
+    background: var(--paper); overflow: hidden; padding: 14px 0; border-bottom: 1px solid rgba(27, 11, 19, .08);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .marq {
+    display: flex; width: max-content; font-style: italic; font-size: 18px; white-space: nowrap; line-height: 1.4;
+    animation: mq 90s linear infinite;
+  }
+  .strip:hover .marq { animation-play-state: paused; }
+  @keyframes mq { to { transform: translateX(-50%); } }
+  .it { display: inline-flex; align-items: center; gap: 26px; padding-right: 26px; }
+  .mw { text-decoration: none; color: var(--muted); transition: color .3s; }
+  .mw:hover { color: var(--ink-strong); }
+  .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--mist); }
+</style>

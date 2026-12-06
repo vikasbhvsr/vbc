@@ -1,0 +1,158 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import { bridalWa, moments, serviceMenu, studios } from '../data/site';
+---
+
+<section id="services" class="section mesh">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <h2 class="bd h2 t">What brings you <em>in?</em></h2>
+      <p class="lede">Pick the moment that sounds like you. We will suggest what to book.</p>
+    </div>
+
+    <div class="pick" data-moments>
+      <div role="group" aria-label="Choose a moment">
+        {moments.map((m, i) => (
+          <button
+            type="button"
+            class:list={['mo', { on: i === 0 }]}
+            aria-pressed={i === 0 ? 'true' : 'false'}
+            aria-controls={`moment-${m.id}`}
+            data-moment={m.id}
+          >
+            <span class="ic"><Icon name={m.icon} size={26} /></span>
+            <span class="bd">{m.title}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="stage">
+        {moments.map((m, i) => (
+          <div id={`moment-${m.id}`} class="panel" hidden={i !== 0} data-panel={m.id}>
+            {m.photo && (
+              <Picture formats={['avif', 'webp']} class="pphoto" src={m.photo} alt="" widths={[560, 840, 1120]} sizes="(min-width: 960px) 560px, 100vw" />
+            )}
+            <p class="kicker"><Icon name="clock" size={20} />{m.kicker}</p>
+            <ul>
+              {m.items.map(([n, d]) => (
+                <li><span class="bd n">{n}</span><span class="d">{d}</span></li>
+              ))}
+            </ul>
+            <blockquote>
+              <p class="bd">“{m.quote}”</p>
+              <footer>{m.who}, Google review</footer>
+            </blockquote>
+            <div class="row ctas">
+              {m.id === 'wedding' ? (
+                <a class="btn btn-p" href={bridalWa()}><Icon name="whatsapp" />{m.cta}</a>
+              ) : (
+                studios.map((s, j) => (
+                  <a class:list={['btn', j === 0 ? 'btn-p' : 'btn-l']} href={`tel:${s.phone}`}><Icon name="phone" />Call {s.name}</a>
+                ))
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <details class="menu">
+      <summary><span class="bd">See the full service menu</span><Icon name="chevron" size={18} /></summary>
+      <div class="menu-grid">
+        {serviceMenu.map((g) => (
+          <div>
+            <h3 class="bd">{g.h}</h3>
+            <p>{g.l}</p>
+          </div>
+        ))}
+      </div>
+    </details>
+  </div>
+</section>
+
+<script>
+  import { fadeUp } from '../scripts/motion';
+
+  const root = document.querySelector<HTMLElement>('[data-moments]');
+  if (root) {
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('.mo')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-panel]')];
+
+    const select = (id: string) => {
+      if (!panels.some((p) => p.dataset.panel === id)) return;
+      buttons.forEach((b) => {
+        const on = b.dataset.moment === id;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      panels.forEach((p) => {
+        const show = p.dataset.panel === id;
+        if (show && p.hidden) fadeUp(p);
+        p.hidden = !show;
+      });
+    };
+
+    buttons.forEach((b) => b.addEventListener('click', () => select(b.dataset.moment!)));
+
+    // Ticker words and #moment-* links open the matching moment.
+    document.querySelectorAll<HTMLAnchorElement>('a[data-moment]').forEach((a) =>
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        select(a.dataset.moment!);
+        document.getElementById('services')?.scrollIntoView();
+      }),
+    );
+    const fromHash = () => {
+      const m = location.hash.match(/^#moment-(.+)$/);
+      if (!m) return;
+      select(m[1]);
+      // The panel was hidden at load, so the browser could not scroll to it.
+      document.getElementById(`moment-${m[1]}`)?.scrollIntoView();
+    };
+    window.addEventListener('hashchange', fromHash);
+    fromHash();
+  }
+</script>
+
+<style>
+  .t { max-width: 12em; }
+  .pick {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: clamp(32px, 5vw, 80px); margin-top: 44px; align-items: start;
+  }
+  .mo {
+    display: flex; align-items: center; gap: 18px; width: 100%; text-align: left; border: 0;
+    border-bottom: 1px solid rgba(27, 11, 19, .14); background: none; padding: 16px 0; cursor: pointer;
+    color: #3e2533; font: inherit; transition: color .25s;
+  }
+  .mo:hover, .mo.on { color: var(--ink-strong); }
+  .mo.on .bd { font-weight: 560; }
+  .mo .bd { font-size: clamp(24px, 2.6vw, 34px); line-height: 1.15; }
+  .mo .ic { width: 52px; height: 52px; background: #f4e7ed; transition: background .3s, color .3s, transform .3s; }
+  .mo:hover .ic { background: #f7dce8; transform: scale(1.05); }
+  .mo.on .ic { background: var(--rose); color: #fff; }
+
+  .panel { padding: clamp(30px, 3.6vw, 48px); box-shadow: 0 30px 60px -40px rgba(140, 15, 73, .35); }
+  .panel[hidden] { display: none; }
+  .pphoto { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 30%; margin-bottom: 26px; }
+  .kicker { font-size: 15px; color: var(--berry); font-weight: 500; display: flex; align-items: center; gap: 8px; }
+  ul { margin-top: 14px; }
+  li { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid rgba(27, 11, 19, .12); }
+  .n { font-size: 20px; font-weight: 520; color: var(--ink-strong); }
+  .d { font-size: 15px; color: var(--body-2); text-align: right; max-width: 17em; }
+  blockquote { margin-top: 26px; padding-left: 18px; border-left: 2px solid var(--rose); }
+  blockquote p { font-style: italic; font-size: 19px; line-height: 1.4; }
+  blockquote footer { font-size: 14px; color: var(--body-2); margin-top: 6px; }
+  .ctas { margin-top: 26px; gap: 12px; }
+
+  .menu { margin-top: 56px; border-top: 1px solid rgba(27, 11, 19, .18); border-bottom: 1px solid rgba(27, 11, 19, .18); }
+  summary { display: flex; justify-content: space-between; align-items: center; min-height: 64px; list-style: none; cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  summary .bd { font-size: 24px; }
+  summary :global(.chev) { transition: transform .3s; }
+  .menu[open] summary :global(.chev) { transform: rotate(180deg); }
+  .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 32px; padding: 16px 0 40px; }
+  .menu-grid h3 { font-size: 22px; color: var(--berry); }
+  .menu-grid p { margin-top: 8px; font-size: 15.5px; color: var(--body-2); }
+</style>

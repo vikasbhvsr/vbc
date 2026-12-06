@@ -1,0 +1,5 @@
+# Old Next.js URLs. /about, /services and /contact are real pages again.
+/gallery    /bridal/#gallery  301
+/gallery/   /bridal/#gallery  301
+/offers     /services/        301
+/offers/    /services/        301

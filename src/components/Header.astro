@@ -1,0 +1,175 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/logo.svg';
+import CallChooser from './CallChooser.astro';
+import Icon from './Icon.astro';
+import { bridalWa, nav, site, studios } from '../data/site';
+
+const here = Astro.url.pathname;
+const current = (href: string) => (href === '/' ? here === '/' : !href.includes('#') && here.startsWith(href));
+
+const mobile = [
+  { href: '/', label: 'Home', sub: 'Start here' },
+  { href: '/services/', label: 'Services', sub: 'Full menu' },
+  { href: '/bridal/', label: 'Bridal', sub: 'With Deepa' },
+  { href: '/#reviews', label: 'Reviews', sub: `${site.rating.value} on Google` },
+  { href: '/about/', label: 'About', sub: 'And the academy' },
+  { href: '/contact/', label: 'Contact', sub: 'Two studios' },
+];
+const socials = [
+  { href: site.social.instagram, label: 'Instagram', icon: 'ig' },
+  { href: site.social.facebook, label: 'Facebook', icon: 'facebook' },
+  { href: site.social.youtube, label: 'YouTube', icon: 'youtube' },
+] as const;
+---
+
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="/" aria-label={`${site.name}, home`}>
+      <Image src={logo} alt="" width={150} height={56} loading="eager" />
+    </a>
+    <nav class="nav" aria-label="Main">
+      {nav.map((n) => <a href={n.href} aria-current={current(n.href) ? 'page' : undefined}>{n.label}</a>)}
+    </nav>
+    <div class="hcall"><CallChooser /></div>
+
+    <details class="mm" data-mm>
+      <summary aria-label="Menu" aria-controls="mm-sheet"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></summary>
+      <div class="sheet silk" id="mm-sheet">
+        <nav aria-label="Mobile" class="mm-nav">
+          {mobile.map((n) => (
+            <a href={n.href} aria-current={current(n.href) ? 'page' : undefined} data-mm-item>{n.label}<small>{n.sub}</small></a>
+          ))}
+        </nav>
+        <div class="calls">
+          <p data-mm-item>Book a visit</p>
+          {studios.map((s) => (
+            <a href={`tel:${s.phone}`} data-mm-item>
+              <span class="ci"><Icon name="phone" size={20} /></span>
+              <span><span class="bd">Call {s.name}</span><span class="cn">{s.phoneDisplay}</span></span>
+            </a>
+          ))}
+          <a href={bridalWa()} class="bridal" data-mm-item>
+            <span class="ci"><Icon name="whatsapp" size={20} /></span>
+            <span><span class="bd">Bridal? Message Deepa</span><span class="cn">WhatsApp {site.phoneDisplay}</span></span>
+          </a>
+        </div>
+        <div class="soc" data-mm-item>
+          {socials.map((s) => (
+            <a href={s.href} aria-label={s.label} rel="noopener" target="_blank"><Icon name={s.icon} size={18} /></a>
+          ))}
+        </div>
+      </div>
+    </details>
+  </div>
+</header>
+
+<script>
+  import { animate, stagger } from 'motion';
+  import { disclosure, ease } from '../scripts/motion';
+
+  const mm = document.querySelector<HTMLDetailsElement>('[data-mm]');
+  if (mm) {
+    const summary = mm.querySelector('summary')!;
+    const sheet = mm.querySelector<HTMLElement>('.sheet')!;
+    // The sheet grows out of the menu button as a circle.
+    const origin = () => {
+      const r = summary.getBoundingClientRect();
+      return `${r.left + r.width / 2}px ${r.top + r.height / 2}px`;
+    };
+    const ctl = disclosure(mm, {
+      onOpen: () => {
+        sheet.style.paddingTop = `${summary.getBoundingClientRect().bottom + 28}px`;
+        document.documentElement.classList.add('menu-open');
+      },
+      onClose: () => document.documentElement.classList.remove('menu-open'),
+      opening: () =>
+        Promise.all([
+          animate(sheet, { clipPath: [`circle(0px at ${origin()})`, `circle(150% at ${origin()})`] }, { duration: 0.5, ease }),
+          animate(
+            [...sheet.querySelectorAll('[data-mm-item]')],
+            { opacity: [0, 1], y: [18, 0] },
+            { duration: 0.5, ease, delay: stagger(0.05, { startDelay: 0.08 }) },
+          ),
+        ]),
+      closing: () => animate(sheet, { clipPath: `circle(0px at ${origin()})` }, { duration: 0.35, ease: [0.7, 0, 0.84, 0] }),
+    });
+    document.addEventListener('keydown', (e) => e.key === 'Escape' && ctl.close(true));
+    // Links close the sheet (matters for same-page links like /#reviews).
+    sheet.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => ctl.close()));
+    // Leaving mobile width with the sheet open.
+    matchMedia('(min-width: 861px)').addEventListener('change', (e) => e.matches && ctl.close());
+  }
+</script>
+
+<style>
+  .hdr {
+    position: sticky; top: 0; z-index: 5; background: rgba(251, 246, 248, .97);
+    border-bottom: 1px solid rgba(27, 11, 19, .12);
+  }
+  .hdr-in { display: flex; align-items: center; gap: 30px; min-height: 80px; }
+  .brand { margin-right: auto; padding: 8px 0; }
+  .brand img { height: 56px; width: auto; }
+  .nav { display: flex; gap: 28px; }
+  .nav a {
+    text-decoration: none; font-weight: 450; padding: 12px 2px;
+    background: linear-gradient(var(--rose), var(--rose)) no-repeat left 85% / 0 1px; transition: background-size .3s;
+  }
+  .nav a:hover, .nav a[aria-current] { background-size: 100% 1px; }
+  .nav a[aria-current] { color: var(--berry); }
+
+  /* Mobile menu: a full-screen silk sheet */
+  .mm { display: none; }
+  .mm > summary {
+    list-style: none; cursor: pointer; position: relative; z-index: 42; width: 48px; height: 48px;
+    display: grid; place-items: center; border: 1px solid rgba(27, 11, 19, .18); background: var(--paper);
+    transition: background .3s, border-color .3s;
+  }
+  .mm > summary::-webkit-details-marker { display: none; }
+  .bars { position: relative; width: 20px; height: 12px; }
+  .bars i {
+    position: absolute; left: 0; right: 0; height: 1.5px; background: var(--ink-strong);
+    transition: transform .35s cubic-bezier(.2, .8, .2, 1), opacity .2s, top .35s, background .3s;
+  }
+  .bars i:nth-child(1) { top: 0; }
+  .bars i:nth-child(2) { top: 5px; }
+  .bars i:nth-child(3) { top: 10px; }
+  .mm[open]:not([data-closing]) > summary { background: transparent; border-color: rgba(251, 246, 248, .35); }
+  .mm[open]:not([data-closing]) .bars i { background: var(--paper); }
+  .mm[open]:not([data-closing]) .bars i:nth-child(1) { top: 5px; transform: rotate(45deg); }
+  .mm[open]:not([data-closing]) .bars i:nth-child(2) { opacity: 0; }
+  .mm[open]:not([data-closing]) .bars i:nth-child(3) { top: 5px; transform: rotate(-45deg); }
+
+  .sheet {
+    position: fixed; inset: 0; z-index: 41; overflow: auto; overscroll-behavior: contain; color: var(--paper);
+    padding: 132px 28px 40px; display: flex; flex-direction: column; gap: 28px;
+  }
+  .mm-nav a {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 12px 0;
+    border-bottom: 1px solid rgba(251, 246, 248, .14); text-decoration: none;
+    font-family: var(--font-display); font-size: clamp(30px, 9vw, 38px); line-height: 1.1;
+  }
+  .mm-nav a[aria-current] { color: var(--blush); }
+  .mm-nav small { font: 400 14px var(--font-body); color: var(--mist); }
+  .calls p { font-size: 14px; color: var(--mist); }
+  .calls a {
+    display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid rgba(251, 246, 248, .2);
+    text-decoration: none; margin-top: 10px;
+  }
+  .calls a.bridal { background: rgba(217, 26, 110, .25); border-color: rgba(242, 100, 155, .5); }
+  .ci { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(251, 246, 248, .1); }
+  .calls .bd { font-size: 20px; display: block; }
+  .cn { display: block; font-size: 14px; color: var(--mist); }
+  .soc { display: flex; gap: 10px; margin-top: auto; }
+  .soc a { width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid rgba(251, 246, 248, .2); }
+
+  @media (max-width: 860px) {
+    .nav, .hcall { display: none; }
+    .mm { display: block; }
+    .hdr-in { gap: 12px; }
+  }
+  @media (max-width: 420px) {
+    .hdr-in { min-height: 68px; }
+    .brand img { height: 44px; }
+  }
+</style>
