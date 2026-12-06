@@ -11,7 +11,7 @@ const { inline = false } = Astro.props;
 const Tag = inline ? 'div' : 'section';
 ---
 
-<Tag class:list={['band', { 'silk standalone': !inline }]}>
+<Tag class:list={['band', { 'silk standalone': !inline }]} data-area="closing_band">
   <div class:list={['in', { wrap: !inline }]} data-reveal>
     <div>
       <p class="bd big">Tell us what you need. We will find you a time.</p>

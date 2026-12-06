@@ -31,11 +31,11 @@ const socials = [
     <nav class="nav" aria-label="Main">
       {nav.map((n) => <a href={n.href} aria-current={current(n.href) ? 'page' : undefined}>{n.label}</a>)}
     </nav>
-    <div class="hcall"><CallChooser /></div>
+    <div class="hcall" data-area="header_chooser"><CallChooser /></div>
 
     <details class="mm" data-mm>
       <summary aria-label="Menu" aria-controls="mm-sheet"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></summary>
-      <div class="sheet silk" id="mm-sheet">
+      <div class="sheet silk" id="mm-sheet" data-area="mobile_menu">
         <nav aria-label="Mobile" class="mm-nav">
           {mobile.map((n) => (
             <a href={n.href} aria-current={current(n.href) ? 'page' : undefined} data-mm-item>{n.label}<small>{n.sub}</small></a>

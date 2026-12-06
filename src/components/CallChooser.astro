@@ -13,7 +13,7 @@ interface Props {
 const { variant = 'header' } = Astro.props;
 ---
 
-<details class:list={['cp', variant, { up: variant === 'fab' }]} data-cp>
+<details class:list={['cp', variant, { up: variant === 'fab' }]} data-cp data-area={variant === 'fab' ? 'floating_button' : undefined}>
   {variant === 'fab' ? (
     <summary class="wa" aria-label="Call to book"><Icon name="phone" size={26} /></summary>
   ) : (
