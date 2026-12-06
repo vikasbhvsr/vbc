@@ -8,7 +8,7 @@
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash",
-    // The worker runs first so it can send the bare domain to www before any page is served.
+    // The worker runs first so it can send http and the bare domain to https://www before any page is served.
     "run_worker_first": true
   },
   "routes": [
