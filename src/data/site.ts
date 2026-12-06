@@ -132,6 +132,20 @@ export const academyPhoto: Photo = { src: brideBrushes, alt: 'Bridal makeup with
 export const aboutPhoto: Photo = { src: brideDupatta, alt: 'Smiling bride in red dupatta', objectPosition: '42% 50%' };
 export const ogPhoto = brideBrushes;
 
+export interface SocialImage {
+  src: ImageMetadata;
+  alt: string;
+}
+
+export const socialImages = {
+  home: { src: brideBrushes, alt: 'Bride with traditional jewellery and makeup by Vaidehi Beauty Care' },
+  services: { src: receptionHair, alt: 'Sculpted reception hairstyle by Vaidehi Beauty Care' },
+  bridal: { src: brideSeated, alt: 'Bride seated in a red and green saree, bridal look by Deepa Bhavsar' },
+  about: { src: brideDupatta, alt: 'Smiling bride in a red dupatta, bridal work by Deepa Bhavsar' },
+  contact: { src: bridalBun, alt: 'Bridal bun with fresh flowers at Vaidehi Beauty Care, Ahmedabad' },
+  notFound: { src: brideProfile, alt: 'Bride in profile with gold jewellery by Vaidehi Beauty Care' },
+} satisfies Record<string, SocialImage>;
+
 export interface Moment {
   id: string;
   title: string;

@@ -1,5 +1,6 @@
 ---
 import Base from './Base.astro';
+import type { SocialImage } from '../data/site';
 import UtilityBar from '../components/UtilityBar.astro';
 import Header from '../components/Header.astro';
 import ClosingBand from '../components/ClosingBand.astro';
@@ -10,6 +11,7 @@ interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  socialImage?: SocialImage;
   /** Set false when the page renders the closing band itself (home puts it inside Visit). */
   band?: boolean;
 }

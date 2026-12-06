@@ -2,7 +2,7 @@
 import { Picture } from 'astro:assets';
 import Page from '../layouts/Page.astro';
 import Icon from '../components/Icon.astro';
-import { aboutPhoto, academyPhoto, pending, site, waLink } from '../data/site';
+import { aboutPhoto, academyPhoto, pending, site, waLink, socialImages } from '../data/site';
 
 const certs = ['L’Oréal', 'Georgiy Kot', 'Vidal Sassoon'];
 const notes = [
@@ -17,6 +17,7 @@ const portrait = pending.portrait
 ---
 
 <Page
+  socialImage={socialImages.about}
   title={`About Deepa Bhavsar and the academy | ${site.name}`}
   description="Deepa Bhavsar founded Vaidehi Beauty Care in Ahmedabad in 1991. Certified by L’Oréal, Georgiy Kot and Vidal Sassoon, she also trains new beauticians."
 >

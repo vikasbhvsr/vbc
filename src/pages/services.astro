@@ -1,11 +1,12 @@
 ---
 import Page from '../layouts/Page.astro';
 import Icon from '../components/Icon.astro';
-import { bridalWa, site, studios } from '../data/site';
+import { bridalWa, site, studios, socialImages } from '../data/site';
 import { services } from '../data/services';
 ---
 
 <Page
+  socialImage={socialImages.services}
   title={`Hair, skin, spa and bridal services | ${site.name}`}
   description="Haircuts, colour, facials, laser, threading, waxing, manicures, body spa and bridal makeup at our two Ahmedabad studios in Naranpura and New Ranip."
 >

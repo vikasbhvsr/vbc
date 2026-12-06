@@ -1,9 +1,9 @@
 ---
 import Page from '../layouts/Page.astro';
-import { site } from '../data/site';
+import { site, socialImages } from '../data/site';
 ---
 
-<Page title={`Page not found | ${site.name}`} noindex band={false}>
+<Page socialImage={socialImages.notFound} title={`Page not found | ${site.name}`} noindex band={false}>
   <section class="bg-silk not-found">
     <div class="wrap not-found-inner">
       <p class="error-code">404</p>
