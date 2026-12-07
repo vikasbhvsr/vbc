@@ -46,6 +46,9 @@ export interface Studio {
   reviews: number;
   mapsUrl: string;
   mapEmbed: string;
+  /** Name and business ID (the 0x…:0x… pair in the map embed) of the studio's Google Business Profile. */
+  googleName: string;
+  googleBusinessId: string;
   laser?: boolean;
 }
 
@@ -63,6 +66,8 @@ export const studios: Studio[] = [
     reviews: 550,
     laser: true,
     mapsUrl: 'https://share.google/1Bp8RWw9PM38GwP2C',
+    googleName: 'Vaidehi Beauty Care - Bridal Studio & Academy - Naranpura',
+    googleBusinessId: '0x395e849d2fc020a5:0x9be8fc8e20faf638',
     mapEmbed:
       'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3671.0538987230966!2d72.55265027590151!3d23.058485479148594!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e849d2fc020a5%3A0x9be8fc8e20faf638!2sVaidehi%20Beauty%20Care!5e0!3m2!1sen!2sin',
   },
@@ -78,10 +83,19 @@ export const studios: Studio[] = [
     phoneDisplay: '+91 90810 11321',
     reviews: 126,
     mapsUrl: 'https://share.google/F9aYPJxpsRwl44bwd',
+    googleName: 'Vaidehi Beauty Care - Bridal Studio & Academy - New Ranip',
+    googleBusinessId: '0x395e830c481d3603:0xea17de0365700683',
     mapEmbed:
       'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3670.2337452506044!2d72.55700277590216!3d23.08853767912753!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e830c481d3603%3A0xea17de0365700683!2sVaidehi%20Beauty%20Care%20-%20Bridal%20Studio%20%26%20Academy%20-%20New%20Ranip!5e0!3m2!1sen!2sin',
   },
 ];
+
+const googleReviewsUrl = (studio: Studio, panel: 'read' | 'write') =>
+  `https://www.google.com/search?q=${encodeURIComponent(studio.googleName)}#lrd=${studio.googleBusinessId},${panel === 'write' ? 3 : 1},,,,`;
+
+/** Opens Google's "Write a review" box for the studio. */
+export const writeReviewUrl = (studio: Studio) => googleReviewsUrl(studio, 'write');
+export const readReviewsUrl = (studio: Studio) => googleReviewsUrl(studio, 'read');
 
 export const nav = [
   { href: '/services/', label: 'Services' },

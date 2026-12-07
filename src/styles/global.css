@@ -16,6 +16,7 @@
   --font-display: var(--font-bodoni), Georgia, serif;
   --font-body: var(--font-jost), system-ui, sans-serif;
   --section-y: clamp(72px, 10vw, 120px);
+  --header-height: 81px;
   --h2: clamp(38px, 4.6vw, 62px);
 }
 
@@ -23,7 +24,12 @@
 *::before,
 *::after { box-sizing: border-box; }
 html.menu-open { overflow: hidden; }
-html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+@media (max-width: 860px) { :root { --header-height: 69px; } }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-height) + 20px); -webkit-text-size-adjust: 100%; }
+
+/* Anchor links land on a section's heading, not on its empty top padding. Not inherited, so ids inside a section are unaffected. */
+@property --section-padding-top { syntax: "<length>"; inherits: false; initial-value: 0px; }
+[id] { scroll-margin-top: calc(-1 * var(--section-padding-top)); }
 body {
   margin: 0;
   background: var(--paper);
@@ -57,7 +63,7 @@ section { position: relative; }
 .section-intro { color: var(--muted); max-width: 28em; }
 
 .wrap { max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 56px); }
-.section { padding: var(--section-y) 0; }
+.section { --section-padding-top: var(--section-y); padding: var(--section-padding-top) 0; }
 .section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px; }
 .two-column { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: clamp(32px, 5vw, 72px); }
 .row { display: flex; gap: 14px; flex-wrap: wrap; }
@@ -136,7 +142,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .title-xl em, .title-md em { font-weight: 420; }
 .title-md { font-size: clamp(34px, 4vw, 52px); }
 .page-intro { font-size: 19px; color: var(--muted); max-width: 34em; margin-top: 20px; }
-.section-compact { padding: clamp(72px, 9vw, 112px) 0; }
+.section-compact { --section-padding-top: clamp(72px, 9vw, 112px); padding: var(--section-padding-top) 0; }
 .bg-blush { background: radial-gradient(60% 50% at 100% 0%, rgba(242, 100, 155, .16), transparent 70%), linear-gradient(180deg, #f4e7ed, #faf0f3); }
 .btn { gap: 10px; }
 

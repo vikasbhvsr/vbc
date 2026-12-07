@@ -62,7 +62,7 @@ import { services } from '../data/services';
 <style>
   .services-intro { padding: clamp(64px, 8vw, 104px) 0 40px; }
   .category-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
-  .service-category { padding: clamp(56px, 7vw, 88px) 0; background: var(--paper); scroll-margin-top: 90px; }
+  .service-category { --section-padding-top: clamp(56px, 7vw, 88px); padding: var(--section-padding-top) 0; background: var(--paper); }
   .service-category.is-tinted { background: #f4e7ed; }
   .category-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px; }
   .category-title { display: flex; gap: 22px; align-items: flex-start; }

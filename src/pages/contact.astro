@@ -1,7 +1,7 @@
 ---
 import Page from '../layouts/Page.astro';
 import Icon from '../components/Icon.astro';
-import { bridalWa, site, studios, socialImages } from '../data/site';
+import { bridalWa, readReviewsUrl, site, socialImages, studios } from '../data/site';
 ---
 
 <Page
@@ -42,7 +42,7 @@ import { bridalWa, site, studios, socialImages } from '../data/site';
           <p class="info-line address-line"><Icon name="pin" class="info-icon" /><span>{studio.address}</span></p>
           <p class="info-line"><Icon name="clock" class="info-icon" /><span>{site.hours}</span></p>
           {studio.laser && <p class="laser-note">Laser treatments are offered here.</p>}
-          <a class="reviews-link" href={studio.mapsUrl} rel="noopener" target="_blank">
+          <a class="reviews-link" href={readReviewsUrl(studio)} rel="noopener" target="_blank">
             <Icon name="heart" size={20} />
             <span>Read {studio.reviews} Google reviews</span>
           </a>
@@ -67,7 +67,7 @@ import { bridalWa, site, studios, socialImages } from '../data/site';
 
   .studio-section { padding: 48px 0 clamp(72px, 9vw, 112px); }
   .studio-grid { gap: 24px; }
-  .studio-card { padding: clamp(26px, 3.4vw, 40px); display: flex; flex-direction: column; gap: 16px; box-shadow: 0 30px 60px -40px rgba(140, 15, 73, .3); scroll-margin-top: 90px; }
+  .studio-card { padding: clamp(26px, 3.4vw, 40px); display: flex; flex-direction: column; gap: 16px; box-shadow: 0 30px 60px -40px rgba(140, 15, 73, .3); }
   .studio-map { width: 100%; aspect-ratio: 16 / 9; border: 0; background: #ebdce3; display: block; }
   .studio-card h2 { font-size: 36px; }
   .info-line { display: flex; gap: 10px; color: var(--body-2); }

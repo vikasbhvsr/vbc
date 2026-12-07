@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { reviews, site, studios } from '../data/site';
+import { readReviewsUrl, reviews, site, studios, writeReviewUrl } from '../data/site';
 const [naranpura, ranip] = studios;
 ---
 
@@ -32,7 +32,7 @@ const [naranpura, ranip] = studios;
 
     <div class="row review-links">
       {studios.map((studio) => (
-        <a class="btn btn-outline" href={studio.mapsUrl} rel="noopener" target="_blank">Read {studio.name} reviews</a>
+        <a class="btn btn-outline" href={readReviewsUrl(studio)} rel="noopener" target="_blank">Read {studio.name} reviews</a>
       ))}
     </div>
 
@@ -42,8 +42,8 @@ const [naranpura, ranip] = studios;
         <p>A Google review takes a minute and helps other women find us. Deepa reads every one.</p>
       </div>
       <div class="row">
-        <a class="btn btn-primary" href={naranpura.mapsUrl} rel="noopener" target="_blank">Review {naranpura.name}</a>
-        <a class="btn btn-outline-light" href={ranip.mapsUrl} rel="noopener" target="_blank">Review {ranip.name}</a>
+        <a class="btn btn-primary" href={writeReviewUrl(naranpura)} rel="noopener" target="_blank" data-track="write_review_click" data-track-category="naranpura">Review {naranpura.name}</a>
+        <a class="btn btn-outline-light" href={writeReviewUrl(ranip)} rel="noopener" target="_blank" data-track="write_review_click" data-track-category="ranip">Review {ranip.name}</a>
       </div>
     </div>
   </div>

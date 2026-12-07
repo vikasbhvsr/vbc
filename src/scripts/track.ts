@@ -2,6 +2,7 @@
  * GTM dataLayer events:
  * - phone_click | whatsapp_click: phone_number, studio, link_location, link_text
  * - service_link_click: category ('all' or a /services/ section id), link_location, link_text
+ * - write_review_click: category (studio id), link_location, link_text
  * - moment_select (pushed from Moments.astro): moment_id, moment_title
  */
 const studioByPhoneNumber: Record<string, string> = {
