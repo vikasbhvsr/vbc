@@ -11,27 +11,23 @@ import { bridalWa, moments, serviceMenu, studios } from '../data/site';
       <p class="section-intro">Pick the moment that sounds like you. We will suggest what to book.</p>
     </div>
 
-    <div class="moment-picker" data-moments>
-      <div role="group" aria-label="Choose a moment">
-        {moments.map((moment, momentIndex) => (
+    <div class="moment-picker" data-moments style={`--moment-count: ${moments.length}`}>
+      {moments.map((moment, momentIndex) => (
+        <>
           <button
             type="button"
             class:list={['moment-option', { 'is-active': momentIndex === 0 }]}
-            aria-pressed={momentIndex === 0 ? 'true' : 'false'}
+            aria-expanded={momentIndex === 0 ? 'true' : 'false'}
             aria-controls={`moment-${moment.id}`}
             data-moment={moment.id}
           >
             <span class="icon-circle"><Icon name={moment.icon} size={26} /></span>
             <span class="serif">{moment.title}</span>
+            <Icon name="chevron" size={18} class="expand-icon" />
           </button>
-        ))}
-      </div>
-
-      <div class="moment-stage">
-        {moments.map((moment, momentIndex) => (
           <div id={`moment-${moment.id}`} class="panel" hidden={momentIndex !== 0} data-panel={moment.id}>
             {moment.photo && (
-              <Picture formats={['avif', 'webp']} class="moment-photo" src={moment.photo} alt="" widths={[560, 840, 1120]} sizes="(min-width: 960px) 560px, 100vw" />
+              <Picture formats={['avif', 'webp']} class="moment-photo" src={moment.photo} alt="" widths={[560, 840, 1120]} sizes="(min-width: 900px) 560px, 100vw" />
             )}
             <p class="kicker"><Icon name="clock" size={20} />{moment.kicker}</p>
             <ul>
@@ -53,8 +49,8 @@ import { bridalWa, moments, serviceMenu, studios } from '../data/site';
               )}
             </div>
           </div>
-        ))}
-      </div>
+        </>
+      ))}
     </div>
 
     <details class="full-menu">
@@ -74,17 +70,17 @@ import { bridalWa, moments, serviceMenu, studios } from '../data/site';
 <script>
   import { fadeUp } from '../scripts/motion';
 
-  const momentsSection = document.querySelector<HTMLElement>('[data-moments]');
-  if (momentsSection) {
-    const optionButtons = [...momentsSection.querySelectorAll<HTMLButtonElement>('.moment-option')];
-    const panels = [...momentsSection.querySelectorAll<HTMLElement>('[data-panel]')];
+  const momentPicker = document.querySelector<HTMLElement>('[data-moments]');
+  if (momentPicker) {
+    const optionButtons = [...momentPicker.querySelectorAll<HTMLButtonElement>('.moment-option')];
+    const panels = [...momentPicker.querySelectorAll<HTMLElement>('[data-panel]')];
+    const isAccordion = matchMedia('(max-width: 899px)');
 
-    const selectMoment = (momentId: string) => {
-      if (!panels.some((panel) => panel.dataset.panel === momentId)) return;
+    const showMoment = (momentId: string | null) => {
       optionButtons.forEach((button) => {
         const isSelected = button.dataset.moment === momentId;
         button.classList.toggle('is-active', isSelected);
-        button.setAttribute('aria-pressed', String(isSelected));
+        button.setAttribute('aria-expanded', String(isSelected));
       });
       panels.forEach((panel) => {
         const isSelected = panel.dataset.panel === momentId;
@@ -93,38 +89,70 @@ import { bridalWa, moments, serviceMenu, studios } from '../data/site';
       });
     };
 
-    optionButtons.forEach((button) => button.addEventListener('click', () => selectMoment(button.dataset.moment!)));
+    const optionButtonFor = (momentId: string) => optionButtons.find((button) => button.dataset.moment === momentId);
+
+    optionButtons.forEach((button) =>
+      button.addEventListener('click', () => {
+        const momentId = button.dataset.moment!;
+        const isOpen = button.classList.contains('is-active');
+        if (isOpen && !isAccordion.matches) return;
+
+        // Closing a panel above the tapped option would pull it upwards; scroll by the same amount so it stays under the finger.
+        const topBefore = button.getBoundingClientRect().top;
+        showMoment(isOpen ? null : momentId);
+        window.scrollBy({ top: button.getBoundingClientRect().top - topBefore, behavior: 'instant' });
+      }),
+    );
+
+    const openFromLink = (momentId: string) => {
+      const button = optionButtonFor(momentId);
+      if (!button) return;
+      showMoment(momentId);
+      (isAccordion.matches ? button : document.getElementById('services'))?.scrollIntoView();
+    };
 
     document.querySelectorAll<HTMLAnchorElement>('a[data-moment]').forEach((link) =>
       link.addEventListener('click', (event) => {
         event.preventDefault();
-        selectMoment(link.dataset.moment!);
-        document.getElementById('services')?.scrollIntoView();
+        openFromLink(link.dataset.moment!);
       }),
     );
 
-    const selectMomentFromUrl = () => {
+    const openFromUrl = () => {
       const momentId = location.hash.match(/^#moment-(.+)$/)?.[1];
-      if (!momentId) return;
-      selectMoment(momentId);
-      // The panel was hidden when the page loaded, so the browser could not scroll to it on its own.
-      document.getElementById(`moment-${momentId}`)?.scrollIntoView();
+      if (momentId) openFromLink(momentId);
     };
-    window.addEventListener('hashchange', selectMomentFromUrl);
-    selectMomentFromUrl();
+    window.addEventListener('hashchange', openFromUrl);
+    openFromUrl();
+
+    // Switching back to desktop with everything collapsed would leave the right column empty.
+    isAccordion.addEventListener('change', () => {
+      if (!isAccordion.matches && !panels.some((panel) => !panel.hidden)) showMoment(panels[0].dataset.panel!);
+    });
   }
 </script>
 
 <style>
   .heading { max-width: 12em; }
-  .moment-picker {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
-    gap: clamp(32px, 5vw, 80px); margin-top: 44px; align-items: start;
-  }
+  .moment-picker { margin-top: 44px; }
   .moment-option {
     display: flex; align-items: center; gap: 18px; width: 100%; text-align: left; border: 0;
     border-bottom: 1px solid rgba(27, 11, 19, .14); background: none; padding: 16px 0; cursor: pointer;
-    color: #3e2533; font: inherit; transition: color .25s;
+    color: #3e2533; font: inherit; transition: color .25s; scroll-margin-top: 96px;
+  }
+  .moment-option .serif { flex: 1; }
+  .moment-option :global(.expand-icon) { flex: none; color: var(--berry); transition: transform .3s; }
+  .moment-option.is-active :global(.expand-icon) { transform: rotate(180deg); }
+  .moment-picker > .panel { margin: 8px 0 24px; }
+
+  @media (min-width: 900px) {
+    .moment-picker {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-rows: repeat(var(--moment-count), auto) 1fr; column-gap: clamp(32px, 5vw, 80px);
+    }
+    .moment-option { grid-column: 1; }
+    .moment-option :global(.expand-icon) { display: none; }
+    .moment-picker > .panel { grid-column: 2; grid-row: 1 / -1; align-self: start; margin: 0; }
   }
   .moment-option:hover, .moment-option.is-active { color: var(--ink-strong); }
   .moment-option.is-active .serif { font-weight: 560; }
