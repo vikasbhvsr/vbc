@@ -273,16 +273,6 @@ export const tickerWords: [string, Moment['id']][] = [
   ['Body polishing', 'relax'],
 ];
 
-export const serviceMenu = [
-  { heading: 'Threading and waxing', services: 'Eyebrows, forehead, upper lip, chin, neck, side locks, full face. Regular, fruit and 3D wax for arms, legs, underarms, full body and bikini. Bleach and D-Tan.' },
-  { heading: 'Facials and skin', services: 'Quick facials, Vitamin C, Hydravitals, Puravitals, organic, skin polishing, anti-ageing, Diamond and Gold luxury, Age Lock with Botox. Acne, pigmentation and dark-circle treatments.' },
-  { heading: 'Laser (Naranpura only)', services: 'Laser hair removal and bleach, photo facial, carbon peel, skin rejuvenation and tightening. Pigmentation, melasma, acne, wrinkle, mole, freckle and tattoo removal.' },
-  { heading: 'Hands and feet', services: 'Paraffin, orange peel, chocolate, rose spa and ice-cream manicures and pedicures. Aroma range: wine, frangipani, winter candle, caramel, cocktail. Gel, poly gel and acrylic nail extensions. Heel Peel.' },
-  { heading: 'Hair', services: 'Cuts from fringes to designer and advanced texturised cuts. Blow-dry, rollers, crimping, curls. Root touch-up, global colour, highlights. Hair spa, keratin, smoothening, re-bonding, perming.' },
-  { heading: 'Body spa', services: 'Oil and cream massage, body wrap, body polishing, hydrotherapy jet tub, seaweed treatment, Total Refresher, skin whitening.' },
-  { heading: 'Bridal and makeup', services: 'Bridal makeup and hair, trials, engagement and reception looks, sider, party and baby shower makeup, draping, lashes, extensions, family makeup, Golden and Diamond Glow facials.' },
-];
-
 export const reviews = [
   { text: 'Very good haircut and hair color. The owner explained each and everything very well.', name: 'Priyal P.', place: 'Naranpura' },
   { text: 'I got my Korean clean-up and my skin was glowing after it. 100% recommend.', name: 'Moksha S.', place: 'Naranpura' },

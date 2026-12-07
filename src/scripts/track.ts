@@ -1,6 +1,8 @@
 /**
- * Sends a GTM dataLayer event for every phone and WhatsApp click:
- * phone_click | whatsapp_click, with phone_number, studio, link_location and link_text.
+ * GTM dataLayer events:
+ * - phone_click | whatsapp_click: phone_number, studio, link_location, link_text
+ * - service_link_click: category ('all' or a /services/ section id), link_location, link_text
+ * - moment_select (pushed from Moments.astro): moment_id, moment_title
  */
 const studioByPhoneNumber: Record<string, string> = {
   '919726011321': 'Naranpura',
@@ -20,22 +22,41 @@ const phoneNumberOf = (link: HTMLAnchorElement, isPhoneLink: boolean) =>
 const locationOf = (link: HTMLAnchorElement) =>
   link.closest<HTMLElement>('[data-area]')?.dataset.area ?? link.closest('section[id]')?.id ?? 'page';
 
+const textOf = (link: HTMLAnchorElement) => link.innerText.replace(/\s+/g, ' ').trim().slice(0, 100);
+
+export const pushEvent = (data: Record<string, unknown>) => {
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push(data);
+};
+
 document.addEventListener(
   'click',
   (event) => {
-    const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="tel:"], a[href*="wa.me/"]');
-    if (!link) return;
-    const isPhoneLink = link.href.startsWith('tel:');
-    const phoneNumber = phoneNumberOf(link, isPhoneLink);
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({
-      event: isPhoneLink ? 'phone_click' : 'whatsapp_click',
-      phone_number: `+${phoneNumber}`,
-      studio: studioByPhoneNumber[phoneNumber] ?? 'unknown',
-      link_location: locationOf(link),
-      link_text: link.innerText.replace(/\s+/g, ' ').trim().slice(0, 100),
-    });
+    const clicked = event.target as Element;
+
+    const contactLink = clicked.closest<HTMLAnchorElement>('a[href^="tel:"], a[href*="wa.me/"]');
+    if (contactLink) {
+      const isPhoneLink = contactLink.href.startsWith('tel:');
+      const phoneNumber = phoneNumberOf(contactLink, isPhoneLink);
+      pushEvent({
+        event: isPhoneLink ? 'phone_click' : 'whatsapp_click',
+        phone_number: `+${phoneNumber}`,
+        studio: studioByPhoneNumber[phoneNumber] ?? 'unknown',
+        link_location: locationOf(contactLink),
+        link_text: textOf(contactLink),
+      });
+      return;
+    }
+
+    const trackedLink = clicked.closest<HTMLAnchorElement>('a[data-track]');
+    if (trackedLink) {
+      pushEvent({
+        event: trackedLink.dataset.track,
+        category: trackedLink.dataset.trackCategory,
+        link_location: locationOf(trackedLink),
+        link_text: textOf(trackedLink),
+      });
+    }
   },
   { capture: true },
 );
-export {};

@@ -1,7 +1,8 @@
 ---
 import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
-import { bridalWa, moments, serviceMenu, studios } from '../data/site';
+import { bridalWa, moments, studios } from '../data/site';
+import { services } from '../data/services';
 ---
 
 <section id="services" class="section bg-mesh">
@@ -53,22 +54,24 @@ import { bridalWa, moments, serviceMenu, studios } from '../data/site';
       ))}
     </div>
 
-    <details class="full-menu">
-      <summary><span class="serif">See the full service menu</span><Icon name="chevron" size={18} /></summary>
-      <div class="full-menu-grid">
-        {serviceMenu.map((menuGroup) => (
-          <div>
-            <h3 class="serif">{menuGroup.heading}</h3>
-            <p>{menuGroup.services}</p>
-          </div>
-        ))}
+    <div class="services-link" data-reveal>
+      <div class="services-link-text">
+        <h3 class="serif">Looking for something specific?</h3>
+        <p>Nearly 100 treatments across hair, skin, laser, waxing, nails, body spa and bridal, all on one page with what each one includes.</p>
       </div>
-    </details>
+      <a class="btn btn-primary" href="/services/" data-track="service_link_click" data-track-category="all">See all services</a>
+      <nav class="category-chips" aria-label="Service categories">
+        {services.map((category) => (
+          <a class="chip" href={`/services/#${category.id}`} data-track="service_link_click" data-track-category={category.id}><Icon name={category.icon} size={20} />{category.title}</a>
+        ))}
+      </nav>
+    </div>
   </div>
 </section>
 
 <script>
   import { fadeUp } from '../scripts/motion';
+  import { pushEvent } from '../scripts/track';
 
   const momentPicker = document.querySelector<HTMLElement>('[data-moments]');
   if (momentPicker) {
@@ -89,6 +92,13 @@ import { bridalWa, moments, serviceMenu, studios } from '../data/site';
       });
     };
 
+    const trackMomentSelect = (button: HTMLButtonElement) =>
+      pushEvent({
+        event: 'moment_select',
+        moment_id: button.dataset.moment,
+        moment_title: button.querySelector('.serif')?.textContent?.trim(),
+      });
+
     const optionButtonFor = (momentId: string) => optionButtons.find((button) => button.dataset.moment === momentId);
 
     optionButtons.forEach((button) =>
@@ -100,6 +110,7 @@ import { bridalWa, moments, serviceMenu, studios } from '../data/site';
         // Closing a panel above the tapped option would pull it upwards; scroll by the same amount so it stays under the finger.
         const topBefore = button.getBoundingClientRect().top;
         showMoment(isOpen ? null : momentId);
+        if (!isOpen) trackMomentSelect(button);
         window.scrollBy({ top: button.getBoundingClientRect().top - topBefore, behavior: 'instant' });
       }),
     );
@@ -136,7 +147,7 @@ import { bridalWa, moments, serviceMenu, studios } from '../data/site';
   .heading { max-width: 12em; }
   .moment-picker { margin-top: 44px; }
   .moment-option {
-    display: flex; align-items: center; gap: 18px; width: 100%; text-align: left; border: 0;
+    display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; border: 0;
     border-bottom: 1px solid rgba(27, 11, 19, .14); background: none; padding: 16px 0; cursor: pointer;
     color: #3e2533; font: inherit; transition: color .25s; scroll-margin-top: 96px;
   }
@@ -145,19 +156,11 @@ import { bridalWa, moments, serviceMenu, studios } from '../data/site';
   .moment-option.is-active :global(.expand-icon) { transform: rotate(180deg); }
   .moment-picker > .panel { margin: 8px 0 24px; }
 
-  @media (min-width: 900px) {
-    .moment-picker {
-      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      grid-template-rows: repeat(var(--moment-count), auto) 1fr; column-gap: clamp(32px, 5vw, 80px);
-    }
-    .moment-option { grid-column: 1; }
-    .moment-option :global(.expand-icon) { display: none; }
-    .moment-picker > .panel { grid-column: 2; grid-row: 1 / -1; align-self: start; margin: 0; }
-  }
   .moment-option:hover, .moment-option.is-active { color: var(--ink-strong); }
   .moment-option.is-active .serif { font-weight: 560; }
-  .moment-option .serif { font-size: clamp(24px, 2.6vw, 34px); line-height: 1.15; }
-  .moment-option .icon-circle { width: 52px; height: 52px; background: #f4e7ed; transition: background .3s, color .3s, transform .3s; }
+  /* Sized so the longest title ("I have a function this weekend", about 13.5em) stays on one line. */
+  .moment-option .serif { font-size: clamp(17px, 4.8vw, 22px); line-height: 1.2; text-wrap: balance; }
+  .moment-option .icon-circle { flex: none; width: 40px; height: 40px; background: #f4e7ed; transition: background .3s, color .3s, transform .3s; }
   .moment-option:hover .icon-circle { background: #f7dce8; transform: scale(1.05); }
   .moment-option.is-active .icon-circle { background: var(--rose); color: #fff; }
 
@@ -174,13 +177,26 @@ import { bridalWa, moments, serviceMenu, studios } from '../data/site';
   blockquote footer { font-size: 14px; color: var(--body-2); margin-top: 6px; }
   .moment-actions { margin-top: 26px; gap: 12px; }
 
-  .full-menu { margin-top: 56px; border-top: 1px solid rgba(27, 11, 19, .18); border-bottom: 1px solid rgba(27, 11, 19, .18); }
-  summary { display: flex; justify-content: space-between; align-items: center; min-height: 64px; list-style: none; cursor: pointer; }
-  summary::-webkit-details-marker { display: none; }
-  summary .serif { font-size: 24px; }
-  summary :global(.chevron) { transition: transform .3s; }
-  .full-menu[open] summary :global(.chevron) { transform: rotate(180deg); }
-  .full-menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 32px; padding: 16px 0 40px; }
-  .full-menu-grid h3 { font-size: 22px; color: var(--berry); }
-  .full-menu-grid p { margin-top: 8px; font-size: 15.5px; color: var(--body-2); }
+  .services-link {
+    display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px 40px;
+    margin-top: 56px; padding-top: 40px; border-top: 1px solid rgba(27, 11, 19, .18);
+  }
+  .services-link h3 { font-size: clamp(24px, 2.6vw, 32px); color: var(--ink-strong); }
+  .services-link p { margin-top: 8px; max-width: 38em; color: var(--body-2); }
+  .category-chips { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; }
+  @media (max-width: 699px) {
+    .services-link { grid-template-columns: 1fr; }
+    .services-link .btn { justify-self: start; }
+  }
+  @media (min-width: 900px) {
+    .moment-picker {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-rows: repeat(var(--moment-count), auto) 1fr; column-gap: clamp(32px, 5vw, 80px);
+    }
+    .moment-option { grid-column: 1; gap: 18px; }
+    .moment-option .serif { font-size: clamp(20px, 2.3vw, 30px); }
+    .moment-option .icon-circle { width: 52px; height: 52px; }
+    .moment-option :global(.expand-icon) { display: none; }
+    .moment-picker > .panel { grid-column: 2; grid-row: 1 / -1; align-self: start; margin: 0; }
+  }
 </style>
